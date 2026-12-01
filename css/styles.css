@@ -365,3 +365,28 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); }
 .copy-row button { flex: 1; font-size: 11px; }
 
 .panel .note code { color: var(--text); }
+
+/* Spectator observatory */
+:root { --panel:#10191e; --panel-2:#152127; --bg:#091115; --dim:#a4b6bb; --line:#2a393e; --line-2:#415158; --text:#edf4f1; --accent:#d6f677; }
+html,body {font-size:16px;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+.bar {position:relative;padding:14px max(5vw,18px);background:#0d171b;gap:16px}
+.brand {align-items:center}.brand b {font-weight:850}.brand em {font-size:.85rem;border-left:1px solid var(--line-2);padding-left:12px}.sigil {font-size:26px;line-height:1;color:var(--accent)}
+.actions {width:auto}.actions button,button,.copy-row button {font-size:.875rem;min-height:40px;padding:8px 12px;border-radius:7px}
+button:hover {border-color:var(--accent)} :focus-visible {outline:3px solid #d6f677;outline-offset:3px}
+.chip {font: .78rem ui-monospace,monospace;padding:5px 9px}
+.hero {position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 86% 80%,#34434c 0,transparent 50%),linear-gradient(112deg,#101c23,#182b38);border-bottom:1px solid var(--line)}
+.intro {position:relative;max-width:1460px;margin:auto;padding:clamp(32px,5vw,64px) max(5vw,18px)}
+.intro .location {font:600 .8rem ui-monospace,monospace;letter-spacing:.16em;color:var(--accent);margin:0}
+.intro h1 {font-size:clamp(4rem,9vw,7.75rem);line-height:.96;letter-spacing:-.085em;margin:14px 0;font-weight:750}
+.intro h1 span {color:var(--accent)}.intro p:last-child {color:#c6d5d8;font-size:clamp(1rem,1.7vw,1.2rem);max-width:36ch;line-height:1.5;margin:0}
+.horizon {position:absolute;inset:0;z-index:-1;overflow:hidden;background-image:radial-gradient(1px 1px at 30% 65%,#bbcdd2 60%,transparent),radial-gradient(1px 1px at 61% 25%,#b2bcc1 70%,transparent);background-size:97px 83px,151px 73px}
+.horizon i {position:absolute;left:58%;top:20%;width:clamp(320px,48vw,740px);aspect-ratio:1;border-radius:50%;transform:rotate(-22deg);background:repeating-linear-gradient(8deg,transparent 0 9px,#14253055 11px 14px,transparent 20px 32px),radial-gradient(circle at 26% 6%,#d1ddd2,#81999a 14%,#344c58 34%,#13252e 56%,#0b171e 71%);box-shadow:inset 3px 3px 6px #f0f7de99,-3px -2px 22px #c5dbdf44}
+.grid {max-width:1460px;margin:auto;gap:20px;padding:24px max(3vw,16px)}
+.panel,dialog {padding:clamp(16px,2vw,28px);border-radius:14px}.panel-head {border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap}
+.panel-head h2,.api h2 {font-size:1.25rem;letter-spacing:-.035em}.hint,.note,.status,.empty,.footnote {font-size:.875rem}
+.crew {grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:9px}.crew-card,.graph,.broadcast-item {padding:12px;border-radius:8px}
+.crew-top b,.graph-head b {font-size:.94rem}.crew-tag,.crew-meta,.crew-seat,.graph-head span,.node,.role,.audit-head .round,.audit-item summary,.broadcast-item span,.api pre,.api code {font-size:.78rem}
+.claim,.audit-summary,.broadcast-item p {font-size:.9rem}.crew-meta {gap:4px;flex-wrap:wrap}
+.graph-head {margin-bottom:9px}.node {padding:4px 6px}.node-model,.node-cost {font-size:.75rem}
+.audit-item pre {font-size:.8rem}.audit-head {flex-wrap:wrap}.footnote {max-width:1460px;margin:auto;padding:0 max(3vw,16px) 30px}.api h2 {font-size:1.6rem}
+@media(max-width:760px){.bar {gap:10px}.brand em {display:none}.actions {width:100%}.actions button {font-size:.8rem}.horizon {opacity:.65}.horizon i {left:69%}.intro p:last-child {max-width:27ch}.grid {gap:14px}.chip {font-size:.75rem}.chips {flex-wrap:wrap}.crew-meta {font-size:.8rem}}
