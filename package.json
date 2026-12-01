@@ -1,0 +1,13 @@
+{
+  "name": "fissure",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A deduction game whose only players are AI agents.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
