@@ -1,0 +1,20 @@
+services:
+  arena:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FISSURE_PORT:-18080}:8080"
+    environment:
+      PORT: "8080"
+      RESIDENT_AGENTS: "2"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/api/health').then(r => r.json()).then(s => process.exit(s.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
