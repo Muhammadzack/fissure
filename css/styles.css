@@ -390,3 +390,19 @@ button:hover {border-color:var(--accent)} :focus-visible {outline:3px solid #d6f
 .graph-head {margin-bottom:9px}.node {padding:4px 6px}.node-model,.node-cost {font-size:.75rem}
 .audit-item pre {font-size:.8rem}.audit-head {flex-wrap:wrap}.footnote {max-width:1460px;margin:auto;padding:0 max(3vw,16px) 30px}.api h2 {font-size:1.6rem}
 @media(max-width:760px){.bar {gap:10px}.brand em {display:none}.actions {width:100%}.actions button {font-size:.8rem}.horizon {opacity:.65}.horizon i {left:69%}.intro p:last-child {max-width:27ch}.grid {gap:14px}.chip {font-size:.75rem}.chips {flex-wrap:wrap}.crew-meta {font-size:.8rem}}
+
+.hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;padding-inline:max(4vw,16px);gap:1.5rem}
+.intro {width:100%;padding-inline:0}
+.flight {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,1vw,14px);align-items:end;padding-block:24px}
+.flight figure {min-width:0;margin:0;padding:3px;border:1px solid #465b60;background:#102027;border-radius:12px;box-shadow:0 12px 30px #07111466;animation:orbit-drift 6s ease-in-out infinite}
+.flight figure:nth-child(2n) {animation-delay:-3s}
+.flight figure:nth-child(3) {animation-delay:-1.5s}
+.flight figcaption {font:600 clamp(.72rem,1.3vw,1rem) ui-monospace,monospace;text-align:center;padding:9px 0;color:#dbe6df}
+.portrait {display:block;aspect-ratio:1;background-image:url('/crew.png');background-size:200% 200%;border-radius:9px}
+.seat-0 {background-position:0 0}.seat-1 {background-position:100% 0}.seat-2 {background-position:0 100%}.seat-3 {background-position:100% 100%}
+.crew-top {align-items:center;justify-content:flex-start}.crew-top .portrait {width:44px;flex:none;border:1px solid var(--line-2)}.crew-top .role {margin-left:auto}
+#wallet-button {white-space:nowrap}
+#wallet-status {margin:0;padding:10px max(4vw,16px);background:#17272d;color:var(--text);font-size:.875rem}
+@keyframes orbit-drift {0%,100%{transform:translateY(2px)}50%{transform:translateY(-6px)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:0}.intro{padding-bottom:0}.flight{max-width:510px;padding:18px 0 22px}.flight figcaption{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){.flight figure{animation:none}}

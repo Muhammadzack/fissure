@@ -75,7 +75,7 @@ function renderStation(state) {
         (agent.alive ? '' : ' dead') +
         (revealed && agent.role === 'fissure' ? ' fissure' : '') +
         '">' +
-        '<div class="crew-top"><b>' + esc(agent.name) + '</b>' +
+        '<div class="crew-top"><span class="portrait seat-' + Number(agent.index) + '" aria-hidden="true"></span><b>' + esc(agent.name) + '</b>' +
         '<span class="role ' + roleClass + '">' + roleText + '</span></div>' +
         '<div class="crew-tag">' + esc(agent.tag) + ' · ' + esc(agent.trait) + '</div>' +
         '<div class="susp"><i style="width:' + width + '%"></i></div>' +

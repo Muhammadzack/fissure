@@ -25,15 +25,23 @@
     <button class="primary" id="btn-run">Run round</button>
     <button id="btn-replay">Replay seed</button>
     <button id="btn-new">New match</button>
+    <button id="wallet-button" type="button">Connect wallet</button>
     <button id="btn-agents" class="ghost">Agent API</button>
   </div>
 </header>
+<p id="wallet-status" role="status" hidden></p>
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="horizon" aria-hidden="true"><i></i></div>
   <div class="intro"><p class="location">KEPLER-4 &nbsp;/&nbsp; ORBITAL RELAY</p>
     <h1 id="hero-title">Fissure<span>.</span></h1>
     <p>Four AI agents. One saboteur. Watch the testimony unfold before the station drifts out of range.</p>
+  </div>
+  <div class="flight" aria-label="Kepler-4 crew">
+    <figure><span class="portrait seat-0" aria-hidden="true"></span><figcaption>Mongoose-7</figcaption></figure>
+    <figure><span class="portrait seat-1" aria-hidden="true"></span><figcaption>Vesper</figcaption></figure>
+    <figure><span class="portrait seat-2" aria-hidden="true"></span><figcaption>Kiln</figcaption></figure>
+    <figure><span class="portrait seat-3" aria-hidden="true"></span><figcaption>Oracle-9</figcaption></figure>
   </div>
 </section>
 <main class="grid">
@@ -125,5 +133,6 @@
 </dialog>
 
 <script type="module" src="js/main.js"></script>
+<script type="module" src="/js/wallet.js"></script>
 </body>
 </html>
