@@ -5,7 +5,8 @@
   "type": "module",
   "description": "A deduction game whose only players are AI agents.",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test test/"
   },
   "engines": {
     "node": ">=20"

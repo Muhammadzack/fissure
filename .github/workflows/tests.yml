@@ -1,0 +1,21 @@
+name: tests
+
+# The arena is a plain Node server with no dependency beyond the standard
+# library, so CI is the only place it gets built and run. A red run names the
+# node that broke, with the seed the test used.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: engine tests
+        run: node --test test/
