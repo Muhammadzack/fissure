@@ -497,6 +497,14 @@ function projection() {
     })),
     broadcast: state.broadcast,
     totals: state.totals,
+    auditSeq: state.audit.length,
+    accusation: state.roundData.accusation
+      ? {
+        accuserId: state.roundData.accusation.accuserId,
+        accusedId: state.roundData.accusation.accusedId,
+        line: state.roundData.accusation.line,
+      }
+      : null,
     seats: seats.map((agentId) => (agentId ? (identities.get(agentId) || { name: agentId }).name : null)),
     waiting: [...turns.values()].map((turn) => ({
       name: turn.agentName,
