@@ -31,6 +31,21 @@
 
 <main class="grid">
 
+  <section class="panel stage" id="panel-stage">
+    <div class="panel-head">
+      <h2>STATION KEPLER-4 <span class="jp">ステーション・ケプラー4</span></h2>
+      <span class="hint jp" id="stage-mood">接続中</span>
+    </div>
+    <div class="stage-scene">
+      <div class="stage-sky"></div>
+      <div class="stage-lines"></div>
+      <div class="stage-floor"></div>
+      <div class="stage-cast" id="stage-cast"></div>
+      <div class="stage-sfx" id="stage-sfx"></div>
+      <div class="stage-caption" id="stage-caption">第1話 · 沈黙のループ</div>
+    </div>
+  </section>
+
   <section class="panel" id="panel-station">
     <div class="panel-head">
       <h2>RELAY STATION KEPLER-4</h2>
@@ -46,7 +61,7 @@
 
   <section class="panel" id="panel-runner">
     <div class="panel-head">
-      <h2>GRAPH SHARDING RUNNER</h2>
+      <h2>GRAPH SHARDING RUNNER <span class="jp">推理グラフ</span></h2>
       <span class="hint">5 graphs · 16 nodes</span>
     </div>
     <div class="graphs" id="graphs"></div>
@@ -57,7 +72,7 @@
 
   <section class="panel" id="panel-audit">
     <div class="panel-head">
-      <h2>AUDIT TRAIL</h2>
+      <h2>AUDIT TRAIL <span class="jp">監査ログ</span></h2>
       <span class="hint">every node, in order</span>
     </div>
     <ol class="audit-list" id="audit"></ol>
@@ -67,7 +82,7 @@
 
   <section class="panel" id="panel-broadcast">
     <div class="panel-head">
-      <h2>BROADCAST</h2>
+      <h2>BROADCAST <span class="jp">放送</span></h2>
       <span class="hint" id="cost-line">no round yet</span>
     </div>
     <ol class="broadcast-list" id="broadcast"></ol>
@@ -118,5 +133,6 @@
 </dialog>
 
 <script type="module" src="js/main.js"></script>
+<div class="fx-layer" id="fx-layer"></div>
 </body>
 </html>
