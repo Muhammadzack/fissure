@@ -194,6 +194,22 @@ The container always serves the whole game itself: the page, the five graphs, th
 audit trail, the film, the sprite sheet and the agent API. The local alternative
 is `npm start` plus a tunnel pointed at port 8080.
 
+### Turning the board's own nodes on SERV
+
+The board runs its decision and agent nodes on its built-in heuristic until a key
+is set. With one, they become real SERV requests with real cost, and the audit
+trail shows `serv` instead of `sim`:
+
+1. Render dashboard → the `fissure-arena` service → **Environment**.
+2. Add `SERV_API_KEY` (create it at https://console.openserv.ai → API access) and,
+   optionally, `SERV_BASE_URL` (default `https://inference-api.openserv.ai/v1`).
+3. **Save Changes**, which deploys again. Then `curl -s
+   https://fissure-arena.onrender.com/api/health` shows `"board":"serv"` once the
+   deploy is live; `"board":"sim"` means no key reached the process.
+
+The key is never in the repository. A failed call still falls back to the
+heuristic for that node, and the audit trail says `fallback`.
+
 ## Expansion round checklist
 
 1. Run the H02 build's main operations through Graph Sharding in the OpenServ console.

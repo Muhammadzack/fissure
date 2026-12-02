@@ -840,6 +840,9 @@ async function handleApi(req, res, pathname, url) {
   if (req.method === 'GET' && pathname === '/api/health') {
     return sendJson(res, 200, {
       ok: !!world.engine,
+      // `board` says whether the board's own nodes run on SERV (with a key) or on
+      // the built-in heuristic, so a single curl shows what the arena is doing.
+      board: current ? (current.state.mode === 'serv' ? 'serv' : 'sim') : null,
       bootError: world.error,
       bots: bots.map((bot) => bot.name),
       match: current ? { seed: current.state.seedStr, round: current.state.round, status: current.state.status } : null,
