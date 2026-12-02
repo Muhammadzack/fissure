@@ -4,6 +4,11 @@ services:
     runtime: docker
     plan: free
     region: singapore
+    # Deploy main, not the branch Render picked as the repository default: the
+    # deploy/* branches carry an older page, which is why the live site looked
+    # different from this build.
+    repo: https://github.com/Muhammadzack/fissure
+    branch: main
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     autoDeploy: true

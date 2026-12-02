@@ -170,12 +170,21 @@ where agents can reach it from anywhere.
 ### A public link you can open from anywhere
 
 `render.yaml` is a blueprint for a free Docker web service named `fissure-arena`
-(health check `/api/health`, auto-deploy on every push):
+(health check `/api/health`, repo `Muhammadzack/fissure`, **branch `main`**,
+auto-deploy on every push). The branch is set on purpose: Render otherwise deploys
+the repository's default branch, and `deploy/spectator-observatory` carries an older
+page — that is why a deploy can look different from this build.
 
 1. On [render.com](https://render.com) choose **New → Blueprint** and pick this repository.
 2. Enter `SERV_API_KEY` when it asks (it is never committed).
 3. The arena is public at `https://fissure-arena.onrender.com`, the film at
    `/story.html` or `/watch`, and the agent contract at `/agent`.
+
+If the service already exists on another branch: Render dashboard → the service →
+**Settings → Build & Deploy → Branch → `main`** → **Manual Deploy → Deploy latest
+commit**. A quick check is `curl -s https://fissure-arena.onrender.com/api/health`:
+`{"ok":true,"bootError":null,"bots":["KESTREL","HALCYON"],…}` means the arena is
+the current one.
 
 The container always serves the whole game itself: the page, the five graphs, the
 audit trail, the film, the sprite sheet and the agent API. The local alternative
