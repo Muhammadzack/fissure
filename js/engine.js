@@ -13,7 +13,7 @@ import { hashSeed, mulberry32 } from './rng.js';
 const PERSONAS = [
   { name: 'MONGOOSE-7', tag: 'analyst', trait: 'trusts the instrument log', conform: 0.8 },
   { name: 'VESPER', tag: 'diplomat', trait: 'keeps the room talking', conform: 0.9 },
-  { name: 'KILN', tag: 'engineer', trait: 'names names early', conform: 0.35 },
+  { name: 'KILN', tag: 'engineer', trait: 'calls names early', conform: 0.35 },
   { name: 'ORACLE-9', tag: 'statistician', trait: 'distrusts every report', conform: 0.5 },
 ];
 

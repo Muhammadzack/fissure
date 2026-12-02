@@ -398,9 +398,9 @@ button:hover {border-color:var(--accent)} :focus-visible {outline:3px solid #d6f
 .flight figure:nth-child(2n) {animation-delay:-3s}
 .flight figure:nth-child(3) {animation-delay:-1.5s}
 .flight figcaption {font:600 clamp(.72rem,1.3vw,1rem) ui-monospace,monospace;text-align:center;padding:9px 0;color:#dbe6df}
-.portrait {display:block;aspect-ratio:1;background-image:url('/crew.png');background-size:200% 200%;border-radius:9px}
-.seat-0 {background-position:0 0}.seat-1 {background-position:100% 0}.seat-2 {background-position:0 100%}.seat-3 {background-position:100% 100%}
-.crew-top {align-items:center;justify-content:flex-start}.crew-top .portrait {width:44px;flex:none;border:1px solid var(--line-2)}.crew-top .role {margin-left:auto}
+.portrait {display:block;width:100%}
+.portrait .p-svg {display:block;width:100%;height:auto}
+.crew-top {align-items:center;justify-content:flex-start}.crew-top .role {margin-left:auto}
 #wallet-button {white-space:nowrap}
 #wallet-status {margin:0;padding:10px max(4vw,16px);background:#17272d;color:var(--text);font-size:.875rem}
 @keyframes orbit-drift {0%,100%{transform:translateY(2px)}50%{transform:translateY(-6px)}}
@@ -516,12 +516,98 @@ button:hover {border-color:var(--accent)} :focus-visible {outline:3px solid #d6f
   transition: transform .35s cubic-bezier(.2, .8, .2, 1), filter .35s ease;
 }
 .actor.is-speaking { transform: translateY(-7px) scale(1.07); }
-.actor.is-exiled { filter: grayscale(1) brightness(.55); transform: translateY(9px) rotate(-5deg); opacity: .55; }
+.actor.is-exiled { filter: grayscale(1) brightness(.55); opacity: .55; }
 .actor.mood-shock { animation: startle .5s ease-out; }
-.actor.mood-fissure .manga-face { box-shadow: 0 0 22px rgba(255, 122, 122, .55); border-radius: 10px; }
 
-.manga-face { width: 100%; display: block; }
-.portrait-svg { display: block; width: 100%; height: auto; }
+.p-svg { display: block; width: 100%; height: auto; }
+
+/* the mascot: one hand-drawn anime bust per seat, each with its own resting
+   face. A mood swaps that face's eyes, brows and mouth and adds the marks
+   around it — the character always stays itself. */
+.mascot {
+  --glow: var(--accent);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+}
+.mascot::after {
+  content: "";
+  position: absolute;
+  inset: 8% 8% 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--glow) 20%, transparent), transparent 68%);
+  z-index: -1;
+}
+
+/* which face parts each mood draws */
+.p-svg .eyes,
+.p-svg .mouth,
+.p-svg .brows,
+.p-svg .fx { display: none; }
+.p-svg .eyes-calm,
+.p-svg .mouth-base,
+.p-svg .brows-base { display: inline; }
+
+.mood-wary .eyes-calm,
+.mood-wary .brows-base,
+.mood-wary .mouth-base { display: none; }
+.mood-wary .eyes-wary,
+.mood-wary .brows-wary,
+.mood-wary .mouth-wary { display: inline; }
+.mood-wary .mascot { transform: rotate(-2deg); }
+
+.mood-shock .eyes-calm,
+.mood-shock .brows-base,
+.mood-shock .mouth-base { display: none; }
+.mood-shock .eyes-shock,
+.mood-shock .brows-shock,
+.mood-shock .mouth-shock,
+.mood-shock .fx-sweat,
+.mood-shock .fx-bang { display: inline; }
+
+.mood-exiled .eyes-calm,
+.mood-exiled .mouth-base { display: none; }
+.mood-exiled .eyes-exiled,
+.mood-exiled .mouth-exiled { display: inline; }
+
+.mood-fissure .eyes-calm,
+.mood-fissure .brows-base,
+.mood-fissure .mouth-base { display: none; }
+.mood-fissure .eyes-fissure,
+.mood-fissure .brows-shock,
+.mood-fissure .mouth-shock,
+.mood-fissure .fx-spark { display: inline; }
+.mood-fissure .p-svg { filter: drop-shadow(0 0 10px rgba(255, 90, 90, .45)); }
+
+.is-talking .mouth-base,
+.is-talking .mouth-wary,
+.is-talking .mouth-shock,
+.is-talking .mouth-exiled { display: none; }
+.is-talking .mouth-talk { display: inline; }
+
+/* each seat drifts on its own clock, so the row never moves in lockstep */
+.mascot .p-svg { transform-origin: 50% 100%; animation: breathe 4.2s ease-in-out infinite; }
+.mascot.seat-1 .p-svg { animation-delay: -1.1s; }
+.mascot.seat-2 .p-svg { animation-delay: -2.2s; }
+.mascot.seat-3 .p-svg { animation-delay: -3.3s; }
+.actor.is-speaking .mascot { transform: translateY(-5px) scale(1.05); }
+
+/* crew-card face: the same bust, small */
+.face {
+  display: block;
+  flex: none;
+  align-self: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  background: #0c1418;
+}
+.face .p-svg { width: 100%; height: 100%; transform: scale(1.5); transform-origin: 50% 36%; }
+.crew-top { align-items: center; }
+.crew-top b { flex: 1; }
+.crew-card.dead .face { filter: grayscale(1); }
 
 .nametag {
   display: flex;
@@ -530,7 +616,7 @@ button:hover {border-color:var(--accent)} :focus-visible {outline:3px solid #d6f
   margin-top: 2px;
   line-height: 1.2;
 }
-.nametag b { font-size: 9.5px; letter-spacing: .04em; }
+.nametag b { font-size: 9.5px; letter-spacing: .04em; white-space: nowrap; }
 .nametag .jp { font-size: 8.5px; margin-top: 1px; opacity: .45; }
 
 .meter {
@@ -583,45 +669,6 @@ button:hover {border-color:var(--accent)} :focus-visible {outline:3px solid #d6f
 }
 .actor.is-speaking .bubble { opacity: 1; transform: translate(-50%, 0); }
 .bubble-text { display: block; min-height: 12px; }
-
-/* mood: which face parts are drawn */
-.portrait-svg .eyes,
-.portrait-svg .mouth,
-.portrait-svg .sweat,
-.portrait-svg .spark { display: none; }
-
-.mood-calm .eyes-calm,
-.mood-calm .mouth-calm { display: inline; }
-.mood-calm .eyes-calm { animation: blink 6.4s infinite; }
-
-.mood-wary .eyes-wary,
-.mood-wary .mouth-wary,
-.mood-wary .sweat { display: inline; }
-.mood-wary .sweat { animation: sweatDrop 2.6s ease-in-out infinite; }
-
-.mood-shock .eyes-shock,
-.mood-shock .mouth-shock,
-.mood-shock .sweat,
-.mood-shock .spark { display: inline; }
-.mood-shock .spark { animation: sparkSpin 1.8s linear infinite; }
-
-.mood-exiled .eyes-exiled,
-.mood-exiled .mouth-wary { display: inline; }
-
-.mood-fissure .eyes-shock,
-.mood-fissure .mouth-shock,
-.mood-fissure .spark { display: inline; }
-.mood-fissure .spark { animation: sparkSpin 1.2s linear infinite; }
-
-.is-talking .mouth-calm,
-.is-talking .mouth-shock,
-.is-talking .mouth-wary { display: none; }
-.is-talking .mouth-talk { display: inline; }
-
-/* stagger the blinks so the four faces never blink together */
-.actor[data-actor="1"] .eyes-calm { animation-delay: 1.4s; }
-.actor[data-actor="2"] .eyes-calm { animation-delay: 2.9s; }
-.actor[data-actor="3"] .eyes-calm { animation-delay: 4.3s; }
 
 /* sound effects, in big katakana */
 .stage-sfx {
@@ -679,9 +726,18 @@ body.shake { animation: shake .4s ease-in-out; }
   0%, 100% { opacity: .32; }
   50% { opacity: .62; }
 }
-@keyframes blink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  95% { transform: scaleY(.08); }
+@keyframes breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.015, 1.03); }
+}
+@keyframes talkDot {
+  0%, 100% { transform: translateY(0); opacity: .5; }
+  50% { transform: translateY(-2px); opacity: 1; }
+}
+@keyframes bangPop {
+  0% { transform: scale(.2) rotate(-20deg); opacity: 0; }
+  60% { transform: scale(1.4) rotate(6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); }
 }
 @keyframes sweatDrop {
   0%, 100% { transform: translateY(0); opacity: .85; }
@@ -747,10 +803,7 @@ body.shake { animation: shake .4s ease-in-out; }
 @media (prefers-reduced-motion: reduce) {
   .stage-sky,
   .stage-lines,
-  .mood-calm .eyes-calm,
-  .mood-wary .sweat,
-  .mood-shock .spark,
-  .mood-fissure .spark,
+  .mascot .p-svg,
   .actor.mood-shock,
   .stage-sfx.show,
   .fx-layer,
@@ -784,3 +837,28 @@ body.shake { animation: shake .4s ease-in-out; }
 .actor:last-child .bubble::after { left: auto; right: 22px; transform: rotate(45deg); }
 
 .stage-caption { font-size: 9.5px; letter-spacing: .11em; }
+
+
+
+/* each agent's state, written beside the sprite as well */
+.nametag .mood-tag {
+  margin-top: 3px;
+  padding: 1px 5px;
+  font-size: 7.5px;
+  letter-spacing: .06em;
+  color: var(--dim);
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.mood-calm .mood-tag { color: var(--dim); }
+.mood-wary .mood-tag { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.mood-shock .mood-tag { color: #ff7a7a; border-color: rgba(255, 122, 122, .5); }
+.mood-exiled .mood-tag { color: #8c98a4; border-color: var(--line-2); }
+.mood-fissure .mood-tag { color: #ff7a7a; border-color: rgba(255, 90, 90, .65); box-shadow: 0 0 8px rgba(255, 90, 90, .35); }
+
+/* the exiled seat tumbles its portrait, not its name row under it */
+.actor.is-exiled .portrait {
+  transform: translateY(6px) rotate(-4deg);
+  transition: transform .4s ease;
+}
