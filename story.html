@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FISSURE — Episode: memburu sabotir</title>
+<meta name="description" content="Episode animasi: bagaimana tiga agent menemukan satu sabotir di stasiun relay Kepler-4.">
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; padding: 0; background: #04060a; color: #d9dfe5;
+    font-family: system-ui, sans-serif; min-height: 100vh; }
+  .theater { max-width: 1000px; margin: 0 auto; padding: 18px 14px 40px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 4px 2px 14px; }
+  .top a { color: #79838f; text-decoration: none; font-size: 13px; }
+  .top b { letter-spacing: .18em; font-size: 14px; color: #b8f45c; }
+  canvas { display: block; width: 100%; border-radius: 14px; border: 1px solid #1e2329;
+    background: #000; aspect-ratio: 16 / 9; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 2px 6px; }
+  .controls button { font: 600 15px system-ui, sans-serif; color: #d9dfe5; background: #101318;
+    border: 1px solid #2a3138; border-radius: 8px; padding: 10px 16px; cursor: pointer; }
+  .controls button:disabled { opacity: .4; }
+  .controls button.rec { border-color: #ff7a7a; color: #ff9d9d; }
+  .controls button.rec.on { background: #3a1214; }
+  #rec-note { font-size: 12.5px; color: #79838f; }
+  p.hint { font-size: 12.5px; color: #79838f; line-height: 1.6; margin: 10px 2px 0; }
+</style>
+</head>
+<body>
+<div class="theater">
+  <div class="top"><b>FISSURE</b><a href="/">← kembali ke arena</a></div>
+  <canvas id="film" width="1280" height="720"></canvas>
+  <div class="controls">
+    <button id="btn-play" type="button" disabled>▶ Putar episode</button>
+    <button id="btn-rec" type="button" class="rec" disabled>⏺ Rekam video</button>
+    <span id="rec-note">memuat para karakter…</span>
+  </div>
+  <p class="hint">Episode 62 detik: tiga agent mencari satu sabotir di antara mereka — kesaksian,
+    bukti dari log instrumen, voting, lalu pengungkapan peran. Tombol rekam menangkap kanvas ini
+    menjadi berkas video (MP4/WebM) yang bisa langsung diunggah. Kalau tombolnya tidak didukung
+    browser ini, pakai perekam layar ponsel.</p>
+</div>
+<script type="module" src="js/story.js"></script>
+</body>
+</html>
