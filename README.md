@@ -222,6 +222,10 @@ heuristic for that node, and the audit trail says `fallback`.
 
 ## Expansion round checklist
 
+**Form fill sheet:** every answer, including the long Graph Sharding description for the
+form, is in [docs/FORM.md](docs/FORM.md). The form has no video field — the only upload is
+a screenshot of the console graph; a video belongs in the X post.
+
 1. Run the H02 build's main operations through Graph Sharding in the OpenServ console.
 2. Post it on X: the console, the graph submission, and one round of the arena with the
    audit trail beside it.
