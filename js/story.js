@@ -520,8 +520,9 @@ function play() {
 
 const btnPlay = document.getElementById('btn-play');
 const btnRec = document.getElementById('btn-rec');
+const btnSave = document.getElementById('btn-save');
 const note = document.getElementById('rec-note');
-let recorder = null, chunks = [];
+let recorder = null, chunks = [], lastFile = null, lastName = '';
 
 function pickMime() {
   if (!window.MediaRecorder) return '';
@@ -548,15 +549,21 @@ btnRec.addEventListener('click', () => {
   recorder.onstop = () => {
     const ext = mime.indexOf('mp4') !== -1 ? 'mp4' : 'webm';
     const blob = new Blob(chunks, { type: mime.split(';')[0] });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'fissure-episode.' + ext;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
-    note.textContent = 'Video tersimpan sebagai fissure-episode.' + ext + ' (± ' + Math.round(blob.size / 1048576) + ' MB).';
+    lastName = 'fissure-episode.' + ext;
+    lastFile = null;
+    try {
+      lastFile = new File([blob], lastName, { type: blob.type || 'video/mp4' });
+    } catch (err) {
+      lastFile = new Blob(chunks, { type: blob.type });
+    }
+    const mb = Math.max(1, Math.round(blob.size / 1048576));
+    if (lastFile && typeof navigator.canShare === 'function' && navigator.canShare({ files: [lastFile] })) {
+      note.textContent = 'Video siap (' + mb + ' MB, ' + lastName + ') — ketuk "Simpan ke Foto/Files", lalu pilih Simpan Video.';
+      btnSave.hidden = false;
+    } else {
+      note.textContent = 'Video siap (' + mb + ' MB, ' + lastName + '). Buka halaman ini di Safari bila tombol simpan tidak muncul.';
+      saveViaDownload();
+    }
     btnRec.textContent = '⏺ Rekam video';
     btnRec.classList.remove('on');
     recorder = null;
@@ -564,11 +571,41 @@ btnRec.addEventListener('click', () => {
   recorder.start(250);
   btnRec.textContent = '⏺ Berhenti & simpan';
   btnRec.classList.add('on');
-  note.textContent = 'Merekam… episode diputar ulang dari awal.';
+  btnSave.hidden = true;
+  note.textContent = 'Merekam… episode diputar ulang dari awal. Biarkan layar ini menyala 62 detik.';
   play();
 });
 
 btnPlay.addEventListener('click', play);
+
+function saveViaDownload() {
+  if (!lastFile) return;
+  const url = URL.createObjectURL(lastFile);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = lastName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+// the iOS path: the share sheet is the only way a page can hand a file to
+// Photos or the Files app, and it must be opened from a fresh user tap.
+btnSave.addEventListener('click', async () => {
+  if (!lastFile) return;
+  if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [lastFile] })) {
+    try {
+      await navigator.share({ files: [lastFile], title: 'FISSURE — Episode: Memburu Sabotir' });
+      note.textContent = 'Tersimpan lewat lembar bagikan iOS.';
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return; // sheet closed, keep the button
+      note.textContent = 'Lembar bagikan menolak berkas ini — coba jalankan di Safari.';
+    }
+  }
+  saveViaDownload();
+});
 
 // --- boot -------------------------------------------------------------------
 
