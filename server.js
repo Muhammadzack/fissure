@@ -590,7 +590,7 @@ async function serveStatic(res, pathname) {
     '/test': '/docs/TESTERS.md',
   };
   const rel = aliases[pathname] || pathname;
-  if (!['/index.html', '/story.html', '/crew.png', '/css/styles.css', '/js/main.js', '/js/ui.js', '/js/story.js', '/js/wallet.js', '/docs/TESTERS.md'].includes(rel)) {
+  if (!['/index.html', '/story.html', '/avatars.html', '/crew.png', '/css/styles.css', '/js/main.js', '/js/ui.js', '/js/story.js', '/js/avatars.js', '/js/wallet.js', '/docs/TESTERS.md'].includes(rel)) {
     return sendText(res, 404, 'not found');
   }
   const file = path.resolve(ROOT, '.' + rel);

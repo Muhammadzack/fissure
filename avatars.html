@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FISSURE — profil art</title>
+<meta name="theme-color" content="#08090b">
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; background: #06080a; color: #d9dfe5; min-height: 100vh;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 16px 12px 40px; }
+  .top { display: flex; align-items: center; gap: 10px; padding: 4px 2px 14px; }
+  .top b { letter-spacing: .18em; font-size: 14px; color: #b8f45c; }
+  .top a { color: #79838f; text-decoration: none; font-size: 13px; margin-left: auto; }
+  h2 { font-size: 12px; letter-spacing: .14em; color: #b8f45c; margin: 18px 0 8px; }
+  canvas { display: block; width: 100%; border-radius: 12px; border: 1px solid #1e2329; }
+  #pfp { max-width: 420px; aspect-ratio: 1 / 1; margin: 0 auto; }
+  #banner { aspect-ratio: 3 / 1; }
+  .row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  button { font: 600 14px system-ui, sans-serif; color: #d9dfe5; background: #101318;
+    border: 1px solid #2a3138; border-radius: 8px; padding: 10px 14px; flex: 1; }
+  button.primary { background: #b8f45c; color: #10160a; border-color: #b8f45c; font-weight: 700; }
+  p.hint { font-size: 12px; color: #79838f; line-height: 1.6; margin: 12px 0 0; }
+  #note { font-size: 12px; color: #b8f45c; margin-top: 8px; min-height: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>FISSURE</b><a href="/">← kembali ke arena</a></div>
+  <p class="hint">Dua karakter laki-laki digambar sebagai vektor dengan gaya yang sama seperti di
+    arena. Profil X: foto profil (persegi, dipotong bulat oleh X — isinya sudah di dalam lingkaran
+    aman) dan banner. Tekan simpan, lalu pilih "Simpan Gambar" di lembar bagikan iOS.</p>
+
+  <h2>FOTO PROFIL · 1024 × 1024</h2>
+  <canvas id="pfp" width="1024" height="1024"></canvas>
+  <div class="row">
+    <button class="primary" id="btn-pfp" type="button">Simpan foto profil</button>
+  </div>
+
+  <h2>BANNER · 1500 × 500</h2>
+  <canvas id="banner" width="1500" height="500"></canvas>
+  <div class="row">
+    <button class="primary" id="btn-banner" type="button">Simpan banner</button>
+  </div>
+
+  <p id="note"></p>
+</div>
+<script type="module" src="js/avatars.js"></script>
+</body>
+</html>

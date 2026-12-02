@@ -88,6 +88,15 @@ opens and the next match starts on its own.
 `Run round` forces the next round now, `Replay seed` restarts the same seed, `New match`
 deals a new one.
 
+### Profile art for X
+
+`/avatars.html` draws two male characters in the arena's own style as vectors and
+writes them to PNG on the page: a 1024 × 1024 profile picture (its content stays
+inside the circle X crops) and a 1500 × 500 banner. The save buttons open the iOS
+share sheet, so "Save Image" puts the PNG in Photos; a plain download is the
+fallback. There is no image service behind it — the character is the same vector
+bust the arena draws, redrawn with short hair and a square jaw.
+
 ## The game loop is the graph
 
 Five graphs, sixteen nodes, one round. `js/nodes.js` declares them, `js/engine.js` walks
