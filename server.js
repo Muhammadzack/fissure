@@ -570,6 +570,9 @@ function readJson(req) {
 
 async function serveStatic(res, pathname) {
   const rel = pathname === '/' ? '/index.html' : pathname;
+  if (!['/index.html', '/css/styles.css', '/js/main.js', '/js/ui.js', '/js/wallet.js', '/crew.png'].includes(rel)) {
+    return sendText(res, 404, 'not found');
+  }
   const file = path.resolve(ROOT, '.' + rel);
   if (!file.startsWith(ROOT + path.sep)) {
     sendText(res, 404, 'not found');
@@ -845,8 +848,9 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log('FISSURE arena listening on 0.0.0.0:' + PORT);
+const listenHost = process.env.HOST || '127.0.0.1';
+server.listen(PORT, listenHost, () => {
+  console.log('FISSURE arena listening on ' + listenHost + ':' + PORT);
   setTimeout(() => {
     loadWorld()
       .then(() => {

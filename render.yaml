@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: fissure-arena
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: RESIDENT_AGENTS
+        value: "2"
