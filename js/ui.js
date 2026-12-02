@@ -10,10 +10,199 @@ const $ = (id) => document.getElementById(id);
 
 const JP_NAMES = ['モングース7', 'ヴェスパー', 'キルン', 'オラクル9'];
 
-// One mascot per seat, cut from the single sprite sheet /crew.png (2x2):
-// the lynx, the moth-owl, the astronaut, the oracle. The stage and the crew
-// cards use the same sheet, so a seat looks the same everywhere on the page.
+// Four hand-drawn anime busts, one per seat, each with its own resting
+// expression: Mongoose-7 cool and sure of the log, Vesper smiling with her
+// eyes closed, Kiln grim behind his goggles, Oracle-9 wide-eyed under his
+// halo. The game's moods swap eyes, brows and mouth on that same face, so a
+// seat always looks like itself, whatever it is going through.
 const GLOW = ['#b8f45c', '#d9a0ff', '#ffb86b', '#58d6ff'];
+
+const IRIS = [
+  ['#274a2b', '#4fae52', '#a8e88a'],
+  ['#5c3a12', '#e89a2f', '#ffd98a'],
+  ['#5a2a10', '#e0742a', '#ffc07a'],
+  ['#1d4a5e', '#4db6d8', '#a8ecff'],
+];
+
+const HAIR = [
+  { hair: '#3d5f92', dark: '#263c5e', light: '#8fb0dd', jacket: '#16233a' },
+  { hair: '#b18ae0', dark: '#7a5aa8', light: '#e2ccff', jacket: '#2a1e33' },
+  { hair: '#c96a2a', dark: '#7d3c12', light: '#f0a468', jacket: '#2e1c10' },
+  { hair: '#2f6d78', dark: '#1a464e', light: '#7fc9d6', jacket: '#10262c' },
+];
+
+// open-eye geometry for the seats whose calm face is not already special
+const NUM = { top: 3.4, bot: 4.2, r: 3.0, lash: 3 };
+
+const SEAT_ART = [
+  { // 0 · MONGOOSE-7 — analyst, trusts the instrument log
+    eye: { top: 3.4, bot: 4.2, r: 3.0, lash: 3 },
+    brow: 'M35.5 43.6 L45.5 42.6 M64.5 43.6 L54.5 42.6',
+    mouth: 'M45.5 66.4 Q50.5 68.6 55 65.4',
+    back: 'M25 62 C21 30 36 14 50 14 C64 14 79 30 75 62 C75 70 70 75 65 78 L35 78 C30 75 25 70 25 62 Z',
+    bangs: 'M30.5 46 C29.5 26 38 18.5 50 18.5 C62 18.5 70.5 26 69.5 46 L66 36.5 L61.5 45 L57 33.5 L51.5 43.5 L46.5 33 L42 44 L37 34.5 L33.5 43.5 Z',
+    sides: 'M30.5 42 C29 52 29.6 60 32 66 L37.5 63.5 C35.5 57 35 49 35.5 42 Z M69.5 42 C71 52 70.4 60 68 66 L62.5 63.5 C64.5 57 65 49 64.5 42 Z',
+    sheen: 'M38.5 25.5 C44 21 56 21 61.5 25.5',
+    extraBack: '',
+    extra:
+      '<path d="M30 33.5 C38 30.4 50 29.4 58 33" stroke="#22262c" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
+      '<circle cx="59.2" cy="53.4" r="8.4" fill="#9be15d" fill-opacity=".06" stroke="#9be15d" stroke-width="1.7"/>' +
+      '<path d="M55.4 46.6 A8.4 8.4 0 0 1 65.4 49.6" fill="none" stroke="#eaffc9" stroke-width="1" opacity=".8"/>' +
+      '<path d="M66.8 58.8 C70.6 62 72 66 70.2 70.4" fill="none" stroke="#9be15d" stroke-width="1" opacity=".6" stroke-dasharray="1.6 2.2"/>',
+  },
+  { // 1 · VESPER — diplomat, keeps the room talking
+    eye: 'closed',
+    brow: 'M36 44 Q41 41.6 46 43.2 M64 44 Q59 41.6 54 43.2',
+    mouth: 'M44.5 65.6 Q50 69.6 55.5 65.6',
+    back: 'M23 64 C19 28 36 13 50 13 C64 13 81 28 77 64 C78 76 76 86 72 93 L60 96 C64 86 66 76 65.5 66 L34.5 66 C34 76 36 86 40 96 L28 93 C24 86 22 76 23 64 Z',
+    bangs: 'M31.5 47 C30 27 39 19 50 19 C52.5 19 54.5 19.4 56.5 20.4 C48 23.5 45.5 32 45 47 Z M68.5 47 C70 27 61 19 50 19 C47.5 19 45.5 19.4 43.5 20.4 C52 23.5 54.5 32 55 47 Z',
+    sides: 'M31.5 40 C28 56 28.5 72 25.5 90 L38.5 93 C35.5 78 36.5 62 37.5 44 Z M68.5 40 C72 56 71.5 72 74.5 90 L61.5 93 C64.5 78 63.5 62 62.5 44 Z',
+    sheen: 'M40 25 C45 21.5 55 21.5 60 25',
+    extraBack: '',
+    extra:
+      '<path d="M45.5 19 C41 8.5 33.5 4.5 27 7 C33.5 7.5 38 12 41 19 Z" fill="#c9a7ef"/>' +
+      '<circle cx="27.8" cy="7.4" r="1.7" fill="#e2ccff"/>' +
+      '<path d="M54.5 19 C59 8.5 66.5 4.5 73 7 C66.5 7.5 62 12 59 19 Z" fill="#c9a7ef"/>' +
+      '<circle cx="72.2" cy="7.4" r="1.7" fill="#e2ccff"/>' +
+      '<circle cx="66" cy="52" r="1.8" fill="#ffd98a"/>' +
+      '<circle cx="69.4" cy="49.8" r="1.1" fill="#ffd98a"/>',
+  },
+  { // 2 · KILN — engineer, names names early
+    eye: { top: 2.6, bot: 3.4, r: 2.7, lash: 1.9, lashW: 2.6 },
+    brow: 'M35.5 42.4 L45.5 44.8 M64.5 42.4 L54.5 44.8',
+    mouth: 'M45.5 67 Q50 65.6 54.5 67',
+    back: 'M28 58 C26 30 38 16 50 16 C62 16 74 30 72 58 C72 66 68 71 63 74 L37 74 C32 71 28 66 28 58 Z',
+    bangs: 'M31 40 C30.5 25 38 17.5 50 17.5 C62 17.5 69.5 25 69 40 C66 32.5 60 29 50 29 C40 29 34 32.5 31 40 Z M33.5 28 L38.5 18 L43 24.5 L48.5 16 L53.5 24.5 L58.5 18 L66.5 27.5 C61 22.5 55.5 20.5 50 20.5 C44 20.5 38.5 22.5 33.5 28 Z',
+    sides: 'M30.5 40 C29.8 47 30.2 53 31.6 58 L35.6 56.5 C34.4 51 34.2 45.5 34.6 40 Z M69.5 40 C70.2 47 69.8 53 68.4 58 L64.4 56.5 C65.6 51 65.8 45.5 65.4 40 Z',
+    sheen: 'M39 22.5 C45 19.8 55 19.8 61 22.5',
+    extraBack: '',
+    extra:
+      '<path d="M32.5 31 C40 27 60 27 67.5 31" stroke="#2b2119" stroke-width="3.6" fill="none" stroke-linecap="round"/>' +
+      '<rect x="38.5" y="24.5" width="9.5" height="7" rx="3" fill="#1a2530" stroke="#ffb86b" stroke-width="1.4"/>' +
+      '<rect x="52" y="24.5" width="9.5" height="7" rx="3" fill="#1a2530" stroke="#ffb86b" stroke-width="1.4"/>' +
+      '<circle cx="41.5" cy="27.5" r=".9" fill="#fff" opacity=".8"/>' +
+      '<circle cx="55" cy="27.5" r=".9" fill="#fff" opacity=".8"/>',
+  },
+  { // 3 · ORACLE-9 — statistician, distrusts every report
+    eye: { top: 4.4, bot: 4.9, r: 3.3, lash: 3.4, dbl: true },
+    brow: 'M35.8 42 Q41 40.2 46.2 42 M64.2 42 Q59 40.2 53.8 42',
+    mouth: 'M46.5 66.8 L53.5 66.8',
+    back: 'M26 62 C23 28 37 14 50 14 C63 14 77 28 74 62 C74 74 68 80 60 82 L40 82 C32 80 26 74 26 62 Z',
+    bangs: 'M30.5 46 C29.5 25 38 18 50 18 C62 18 70.5 25 69.5 46 L69.5 47.5 L64 44.8 L59.5 47 L54.5 44.6 L50 47 L45.5 44.6 L40.5 47 L36 44.8 L30.5 47.5 Z',
+    sides: 'M29.5 40 C27.8 54 28.6 64 32.5 71 L40.5 68.5 C37 61 36.4 50 37 40 Z M70.5 40 C72.2 54 71.4 64 67.5 71 L59.5 68.5 C63 61 63.6 50 63 40 Z',
+    sheen: 'M39 24 C45 20.5 55 20.5 61 24',
+    extraBack:
+      '<ellipse cx="50" cy="22.5" rx="27" ry="7.5" fill="none" stroke="#58d6ff" stroke-width="1.5" opacity=".75" transform="rotate(-10 50 22.5)"/>' +
+      '<circle cx="24.5" cy="27.5" r="1.6" fill="#58d6ff"/>',
+    extra:
+      '<path d="M35.5 20.5 L36.6 23.2 L39.5 24 L36.6 24.9 L35.5 27.6 L34.4 24.9 L31.5 24 L34.4 23.2 Z" fill="#a8ecff"/>',
+  },
+];
+
+function eyeOpen(cx, gid, o) {
+  const dx = cx < 50 ? -1 : 1;
+  const iris = o.iris || 'url(#' + gid + ')';
+  return (
+    '<path d="M' + (cx - 4.8) + ' 53 Q' + cx + ' ' + (53 - o.top) + ' ' + (cx + 4.8) + ' 53 Q' + cx + ' ' + (53 + o.bot) + ' ' + (cx - 4.8) + ' 53 Z" fill="#fdfaf7"/>' +
+    '<circle cx="' + cx + '" cy="53.6" r="' + o.r + '" fill="' + iris + '"' + (o.iris ? ' stroke="#ff8080" stroke-width=".7"' : '') + '/>' +
+    '<circle cx="' + cx + '" cy="53.6" r="' + (o.r * 0.48).toFixed(2) + '" fill="#1b1216"/>' +
+    '<circle cx="' + (cx - o.r * 0.38).toFixed(2) + '" cy="52.3" r="' + (o.r * 0.34).toFixed(2) + '" fill="#fff" opacity=".95"/>' +
+    '<circle cx="' + (cx + o.r * 0.45).toFixed(2) + '" cy="55.2" r="' + (o.r * 0.17).toFixed(2) + '" fill="#fff" opacity=".8"/>' +
+    (o.dbl ? '<circle cx="' + (cx + o.r * 0.25).toFixed(2) + '" cy="51.9" r="' + (o.r * 0.22).toFixed(2) + '" fill="#fff" opacity=".75"/>' : '') +
+    '<path d="M' + (cx - 5) + ' 50.2 Q' + cx + ' ' + (50.2 - o.lash) + ' ' + (cx + 5) + ' 50.2" fill="none" stroke="#241d20" stroke-width="' + (o.lashW || 2.4) + '" stroke-linecap="round"/>' +
+    '<path d="M' + (cx + dx * 4.4) + ' 50.4 L' + (cx + dx * 6.6) + ' 49.3 L' + (cx + dx * 4.2) + ' 52.1 Z" fill="#241d20"/>' +
+    '<path d="M' + (cx - 3.4) + ' 57.1 Q' + cx + ' 58 ' + (cx + 3.4) + ' 57.1" fill="none" stroke="rgba(90,40,40,.35)" stroke-width=".9"/>'
+  );
+}
+
+function eyeClosed(cx) {
+  const dx = cx < 50 ? -1 : 1;
+  return (
+    '<path d="M' + (cx - 4.5) + ' 53.4 Q' + cx + ' 49.6 ' + (cx + 4.5) + ' 53.4" fill="none" stroke="#241d20" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M' + (cx + dx * 4.5) + ' 53.4 L' + (cx + dx * 6) + ' 52.4" stroke="#241d20" stroke-width="1.6" stroke-linecap="round"/>'
+  );
+}
+
+function eyeWary(cx, gid, skin, o) {
+  return (
+    eyeOpen(cx, gid, o) +
+    '<path d="M' + (cx - 5.2) + ' 47.5 L' + (cx + 5.2) + ' 47.5 L' + (cx + 5.2) + ' 51.7 Q' + cx + ' 50.3 ' + (cx - 5.2) + ' 51.7 Z" fill="' + skin + '"/>' +
+    '<path d="M' + (cx - 5) + ' 51.7 Q' + cx + ' 50.3 ' + (cx + 5) + ' 51.7" fill="none" stroke="#241d20" stroke-width="2.1" stroke-linecap="round"/>'
+  );
+}
+
+function eyeShock(cx, gid, irisColor) {
+  const iris = irisColor || 'url(#' + gid + ')';
+  return (
+    '<path d="M' + (cx - 5) + ' 53 Q' + cx + ' 47.2 ' + (cx + 5) + ' 53 Q' + cx + ' 59.2 ' + (cx - 5) + ' 53 Z" fill="#fdfaf7"/>' +
+    '<circle cx="' + cx + '" cy="53.4" r="2.1" fill="' + iris + '"' + (irisColor ? ' stroke="#ff8080" stroke-width=".6"' : '') + '/>' +
+    '<circle cx="' + cx + '" cy="53.4" r="1" fill="#1b1216"/>' +
+    '<circle cx="' + (cx - 0.8) + '" cy="52.6" r="0.75" fill="#fff" opacity=".95"/>' +
+    '<path d="M' + (cx - 5) + ' 49 Q' + cx + ' 45.2 ' + (cx + 5) + ' 49" fill="none" stroke="#241d20" stroke-width="2" stroke-linecap="round"/>'
+  );
+}
+
+function eyeExiled(cx) {
+  const dx = cx < 50 ? -1 : 1;
+  return (
+    '<path d="M' + (cx - 4.4) + ' 51.8 Q' + cx + ' 55.4 ' + (cx + 4.4) + ' 51.8" fill="none" stroke="#5d6873" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<path d="M' + (cx + dx * 4.4) + ' 51.8 L' + (cx + dx * 5.8) + ' 50.9" stroke="#5d6873" stroke-width="1.4" stroke-linecap="round"/>'
+  );
+}
+
+function animePortrait(seat) {
+  const A = SEAT_ART[seat];
+  const H = HAIR[seat];
+  const gid = 'ir' + seat;
+  const skin = '#ffe4d2';
+  const shade = '#f0c2a8';
+  const blush = seat === 1 ? '.4' : '.26';
+  const open = A.eye === 'closed' ? NUM : A.eye;
+  const eye = A.eye === 'closed'
+    ? eyeClosed(41) + eyeClosed(59)
+    : eyeOpen(41, gid, open) + eyeOpen(59, gid, open);
+  const wary = eyeWary(41, gid, skin, open) + eyeWary(59, gid, skin, open);
+  return (
+    '<svg class="p-svg" viewBox="0 0 100 112" role="img" aria-label="agent portrait">' +
+    '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="' + IRIS[seat][0] + '"/>' +
+    '<stop offset=".55" stop-color="' + IRIS[seat][1] + '"/>' +
+    '<stop offset="1" stop-color="' + IRIS[seat][2] + '"/>' +
+    '</linearGradient></defs>' +
+    '<path d="' + A.back + '" fill="' + H.hair + '"/>' +
+    A.extraBack +
+    '<path d="M44.5 70.5 L44.5 81.5 Q50 85.5 55.5 81.5 L55.5 70.5 Z" fill="' + skin + '"/>' +
+    '<path d="M44.5 70.5 Q50 76 55.5 70.5 L55.5 75.5 Q50 80 44.5 75.5 Z" fill="' + shade + '" opacity=".85"/>' +
+    '<path d="M17 112 C20.5 96 34 89.5 50 89.5 C66 89.5 79.5 96 83 112 Z" fill="' + H.jacket + '" stroke="#05070a" stroke-width="1.5"/>' +
+    '<path d="M42.5 90.5 L50 100.5 L57.5 90.5" fill="none" stroke="' + GLOW[seat] + '" stroke-width="2" opacity=".85"/>' +
+    '<path d="M33.5 45 C33.5 34.5 40.5 28 50 28 C59.5 28 66.5 34.5 66.5 45 C66.5 59.5 60.5 69 50 74.5 C39.5 69 33.5 59.5 33.5 45 Z" fill="' + skin + '"/>' +
+    '<path d="M34 43.5 Q50 37.5 66 43.5 L66 47.5 Q50 41.5 34 47.5 Z" fill="' + shade + '" opacity=".5"/>' +
+    '<ellipse cx="37.6" cy="63.4" rx="3.4" ry="1.8" fill="#ff8f9a" opacity="' + blush + '"/>' +
+    '<ellipse cx="62.4" cy="63.4" rx="3.4" ry="1.8" fill="#ff8f9a" opacity="' + blush + '"/>' +
+    '<path d="M50.4 57.6 L49.3 61.4" fill="none" stroke="#d99a86" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<path d="' + A.bangs + '" fill="' + H.hair + '"/>' +
+    '<path d="' + A.sides + '" fill="' + H.hair + '"/>' +
+    '<path d="' + A.sheen + '" fill="none" stroke="' + H.light + '" stroke-width="2" stroke-linecap="round" opacity=".85"/>' +
+    A.extra +
+    '<g class="brows brows-base"><path d="' + A.brow + '" fill="none" stroke="' + H.dark + '" stroke-width="2.1" stroke-linecap="round"/></g>' +
+    '<g class="brows brows-wary"><path d="M36 42.2 L45.8 44.6 M64 42.2 L54.2 44.6" fill="none" stroke="' + H.dark + '" stroke-width="2.1" stroke-linecap="round"/></g>' +
+    '<g class="brows brows-shock"><path d="M35.4 40 Q41 37.8 46.2 39.8 M64.6 40 Q59 37.8 53.8 39.8" fill="none" stroke="' + H.dark + '" stroke-width="2.1" stroke-linecap="round"/></g>' +
+    '<g class="eyes eyes-calm">' + eye + '</g>' +
+    '<g class="eyes eyes-wary">' + wary + '</g>' +
+    '<g class="eyes eyes-shock">' + eyeShock(41, gid) + eyeShock(59, gid) + '</g>' +
+    '<g class="eyes eyes-exiled">' + eyeExiled(41) + eyeExiled(59) + '</g>' +
+    '<g class="eyes eyes-fissure">' + eyeShock(41, gid, '#ff4d4d') + eyeShock(59, gid, '#ff4d4d') + '</g>' +
+    '<g class="mouth mouth-base"><path d="' + A.mouth + '" fill="none" stroke="#7a4a4a" stroke-width="2" stroke-linecap="round"/></g>' +
+    '<g class="mouth mouth-talk"><ellipse cx="50" cy="66.8" rx="4.2" ry="3.1" fill="#5d2f33"/><ellipse cx="50" cy="68" rx="2.5" ry="1.3" fill="#e8798a"/></g>' +
+    '<g class="mouth mouth-shock"><ellipse cx="50" cy="67.4" rx="3.3" ry="4.4" fill="#4a2429"/></g>' +
+    '<g class="mouth mouth-wary"><path d="M45.5 67 L54.5 66.3" fill="none" stroke="#7a4a4a" stroke-width="2" stroke-linecap="round"/></g>' +
+    '<g class="mouth mouth-exiled"><path d="M45.5 68 Q50 65.6 54.5 68" fill="none" stroke="#6b4a4a" stroke-width="2" stroke-linecap="round"/></g>' +
+    '<g class="fx fx-sweat"><path d="M79 33 C82 38 82.5 41.5 80 43 C77.8 41.8 77.6 38 79 33 Z" fill="#9fe8ff" opacity=".9"/></g>' +
+    '<g class="fx fx-bang"><text x="13" y="34" font-family="system-ui,sans-serif" font-size="17" font-weight="800" fill="#ff5a5a" stroke="#2a0d0d" stroke-width=".6">!</text></g>' +
+    '<g class="fx fx-spark"><path d="M22 20 L24 26 L30 28 L24 30 L22 36 L20 30 L14 28 L20 26 Z" fill="' + GLOW[seat] + '"/></g>' +
+    '</svg>'
+  );
+}
 
 const EPISODES = ['沈黙のループ', '証言の雨', '疑惑の交差点', '最後の投票'];
 const MOOD_JP = { boot: '接続中', quiet: '静寂', talk: '審議中', shock: '追及', exile: '追放', end: '決着' };
@@ -57,18 +246,13 @@ function money(value) {
 
 // --- the manga stage -------------------------------------------------------
 
-// The mascot is the sprite; the mood is drawn around it (sweat, "!", spark, X,
-// talk dots) so the art never changes, only what the character is going through.
+// The bust is the character; the mood swaps its eyes, brows and mouth and adds
+// the marks around it, so a seat always looks like itself.
 function mascotMarkup(index) {
   const seat = ((Number(index) || 0) % 4 + 4) % 4;
   return (
     '<div class="mascot seat-' + seat + '" style="--glow:' + GLOW[seat] + '" role="img" aria-label="agent portrait">' +
-    '<i class="m-img"></i>' +
-    '<i class="m-sweat"></i>' +
-    '<i class="m-bang">!</i>' +
-    '<i class="m-spark"></i>' +
-    '<i class="m-x">&#10005;</i>' +
-    '<i class="m-talk"><s></s><s></s><s></s></i>' +
+    animePortrait(seat) +
     '</div>'
   );
 }
@@ -306,7 +490,7 @@ function renderStation(state) {
         (agent.alive ? '' : ' dead') +
         (revealed && agent.role === 'fissure' ? ' fissure' : '') +
         '">' +
-        '<div class="crew-top"><span class="face seat-' + (((Number(agent.index) || 0) % 4 + 4) % 4) + '"><i></i></span>' +
+        '<div class="crew-top"><span class="face">' + animePortrait(((Number(agent.index) || 0) % 4 + 4) % 4) + '</span>' +
         '<b>' + esc(agent.name) + '</b>' +
         '<span class="role ' + roleClass + '">' + roleText + '</span></div>' +
         '<div class="crew-tag">' + esc(agent.tag) + ' · ' + esc(agent.trait) + '</div>' +
@@ -433,3 +617,5 @@ export function updateControls(state) {
   $('btn-replay').disabled = !ready || !state.seedStr;
   $('btn-new').disabled = !ready;
 }
+
+export { animePortrait };

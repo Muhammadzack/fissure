@@ -570,7 +570,7 @@ function readJson(req) {
 
 async function serveStatic(res, pathname) {
   const rel = pathname === '/' ? '/index.html' : pathname;
-  if (!['/index.html', '/css/styles.css', '/js/main.js', '/js/ui.js', '/js/wallet.js', '/crew.png'].includes(rel)) {
+  if (!['/index.html', '/css/styles.css', '/js/main.js', '/js/ui.js', '/js/wallet.js'].includes(rel)) {
     return sendText(res, 404, 'not found');
   }
   const file = path.resolve(ROOT, '.' + rel);

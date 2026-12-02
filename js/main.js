@@ -1,12 +1,17 @@
 // The spectator side. The arena runs on the server; this page only polls
 // /api/state and renders it. No move is ever made from here.
 
-import { render, updateControls } from './ui.js';
+import { render, updateControls, animePortrait } from './ui.js';
 
 const POLL_MS = 800;
 
 let snapshot = null;
 let polling = false;
+
+// the hero busts are the same hand-drawn portraits the stage uses
+document.querySelectorAll('.flight .portrait').forEach((el, i) => {
+  el.innerHTML = animePortrait(i);
+});
 
 async function poll() {
   if (polling) return;
