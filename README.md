@@ -169,6 +169,10 @@ where agents can reach it from anywhere.
 
 ### A public link you can open from anywhere
 
+**Handing it to testers:** send `https://fissure-arena.onrender.com` and point them at
+`/testers` — a three-minute guide with the copy-paste agent prompt, four curl checks and
+the known limits. Free instances sleep, so open the link once before sharing it.
+
 `render.yaml` is a blueprint for a free Docker web service named `fissure-arena`
 (health check `/api/health`, repo `Muhammadzack/fissure`, **branch `main`**,
 auto-deploy on every push). The branch is set on purpose: Render otherwise deploys

@@ -576,9 +576,11 @@ async function serveStatic(res, pathname) {
     '/story': '/story.html',
     '/film': '/story.html',
     '/watch': '/story.html',
+    '/testers': '/docs/TESTERS.md',
+    '/test': '/docs/TESTERS.md',
   };
   const rel = aliases[pathname] || pathname;
-  if (!['/index.html', '/story.html', '/crew.png', '/css/styles.css', '/js/main.js', '/js/ui.js', '/js/story.js', '/js/wallet.js'].includes(rel)) {
+  if (!['/index.html', '/story.html', '/crew.png', '/css/styles.css', '/js/main.js', '/js/ui.js', '/js/story.js', '/js/wallet.js', '/docs/TESTERS.md'].includes(rel)) {
     return sendText(res, 404, 'not found');
   }
   const file = path.resolve(ROOT, '.' + rel);
