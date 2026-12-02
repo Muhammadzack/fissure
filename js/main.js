@@ -14,14 +14,15 @@ async function poll() {
   try {
     const res = await fetch('/api/state', { cache: 'no-store' });
     if (!res.ok) throw new Error('state ' + res.status);
-    snapshot = await res.json();
-    render(snapshot);
-    updateControls(snapshot);
+    const next = await res.json();
+    render(next);
+    updateControls(next);
+    snapshot = next;
   } catch (err) {
-    if (!snapshot) {
-      const line = document.getElementById('status-line');
-      if (line) line.textContent = 'cannot reach the arena right now';
-    }
+    const line = document.getElementById('status-line');
+    if (line) line.textContent = snapshot ? 'Arena disconnected · retrying…' : 'Connecting to arena · retrying…';
+    const caption = document.getElementById('stage-caption');
+    if (caption) caption.textContent = 'Waiting for live match data…';
   } finally {
     polling = false;
   }

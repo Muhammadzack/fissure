@@ -22,6 +22,7 @@ const MOOD_JP = { boot: '接続中', quiet: '静寂', talk: '審議中', shock: 
 const SFX = { sabotage: 'ガシャッ', eject: 'ドンッ', round: 'ザッ', winCrew: 'キラーン', winFissure: 'ザワァ…' };
 
 const stage = {
+  roster: null,
   seed: null,
   auditSeq: 0,
   round: 0,
@@ -238,6 +239,13 @@ function renderStage(state) {
   const cast = $('stage-cast');
   if (!cast) return;
   const agents = state.agents || [];
+  if (!agents.length) {
+    stage.last = null;
+    stage.now = null;
+    stage.backlog = [];
+    $('stage-mood').textContent = 'Waiting for arena…';
+    return;
+  }
   stage.last = state;
 
   if (stage.seed !== state.seedStr) {
@@ -247,7 +255,12 @@ function renderStage(state) {
     stage.winner = null;
     stage.backlog = [];
     stage.now = null;
+  }
+
+  const roster = JSON.stringify(agents.map(({ index, name }) => [index, name]));
+  if (stage.roster !== roster) {
     cast.innerHTML = agents.map(actorMarkup).join('');
+    stage.roster = roster;
   }
 
   const audit = state.audit || [];
