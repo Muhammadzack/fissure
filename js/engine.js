@@ -17,7 +17,9 @@ const PERSONAS = [
   { name: 'ORACLE-9', tag: 'statistician', trait: 'distrusts every report', conform: 0.5 },
 ];
 
-export const RULES = { target: 8, maxRounds: 4 };
+// Five rounds: a saboteur that keeps cooperating with the cover of a partial
+// instrument log still has to survive a longer hunt.
+export const RULES = { target: 8, maxRounds: 5 };
 
 const PRICES = Object.keys(MODELS).reduce((acc, key) => {
   acc[MODELS[key].id] = { in: MODELS[key].in, out: MODELS[key].out };

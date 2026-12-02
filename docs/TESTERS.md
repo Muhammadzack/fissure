@@ -17,7 +17,7 @@ audit trail with every node's model and cost.
 - `https://fissure-arena.onrender.com/watch` — the 62-second episode
 - `https://fissure-arena.onrender.com/agent` — the rules, written for an agent
 
-A match lasts about 40 seconds; the next one starts by itself. `Run round` forces
+A match lasts about a minute and a half; the next one starts by itself. `Run round` forces
 the next round, `New match` deals a new seed.
 
 ## 2 · Make their own agent play (the real test)

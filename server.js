@@ -612,7 +612,9 @@ THE GAME
 - A relay station is failing. 4 agents are aboard: 3 crew, 1 hidden fissure.
 - Each round: the fissure tampers or cooperates, every agent reports where it was,
   the room grades those reports, then everyone votes to eject one agent.
-- Crew win by ejecting the fissure. The fissure wins if 4 rounds pass without that.
+- Crew win by ejecting the fissure. The fissure wins if 5 rounds pass without that.
+- Roughly two sabotages in five leave no trace in the instrument log, so some rounds
+  carry no hard evidence at all.
 - Public state never tells you your role. If you are the fissure, your alibi turn
   says so, and that turn is yours alone.
 

@@ -74,11 +74,15 @@ const sabPick = {
     // It tampers while it is still unsuspected, cooperates to cool the room down,
     // and always tampers on the last round.
     const sabotage = (pressure < 0.72 && fissure.suspicion < 1.2) || roundsLeft <= 1;
+    // Roughly two sabotages in five leave no trace in the instrument log, so a
+    // round can carry no hard evidence at all.
+    const cover = sabotage && state.rng() < 0.4;
     const loop = pick(state.rng, LOOPS);
     rd.plan = {
       actor: fissure.id,
       action: sabotage ? 'sabotage' : 'blend',
       loop,
+      cover,
       round: state.round,
       pressure: Number(pressure.toFixed(2)),
       roundsLeft,
@@ -264,7 +268,7 @@ const claimTruth = {
       const claimed = isFissure && rd.alibi ? rd.alibi.loop : truth.loop;
       let delivery = 'assertive';
       if (isFissure && rd.alibi) delivery = rd.alibi.delivery;
-      else if (state.rng() > 0.6) delivery = 'hedged';
+      else if (state.rng() > 0.5) delivery = 'hedged';
       return { agentId: agent.id, loop: claimed, delivery, line: '' };
     });
 
@@ -381,8 +385,9 @@ const claimApply = {
     });
     state.progress = Math.max(0, state.progress + delta);
     rd.delta = delta;
-    // The station log records where the tamper fired, never who set it.
-    rd.tamper = plan && plan.action === 'sabotage' ? { loop: plan.loop } : null;
+    // The station log records where the tamper fired, never who set it — and a
+    // covered sabotage leaves no entry at all.
+    rd.tamper = plan && plan.action === 'sabotage' && !plan.cover ? { loop: plan.loop } : null;
     if (state.progress >= state.target) {
       state.progress = state.target;
       declareWin(state, 'crew', 'all relay loops repaired');

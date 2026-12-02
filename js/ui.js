@@ -204,7 +204,7 @@ function animePortrait(seat) {
   );
 }
 
-const EPISODES = ['沈黙のループ', '証言の雨', '疑惑の交差点', '最後の投票'];
+const EPISODES = ['沈黙のループ', '証言の雨', '疑惑の交差点', '最後の投票', '灯台下暗し'];
 const MOOD_JP = { boot: '接続中', quiet: '静寂', talk: '審議中', shock: '追及', exile: '追放', end: '決着' };
 
 // The sprite art never changes, so what each agent is going through is written
