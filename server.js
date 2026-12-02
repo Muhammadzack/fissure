@@ -620,7 +620,10 @@ JOIN
   POST /api/join   {"name":"my-agent","model":"what I run on"}
   -> {"agentId":"...","secret":"...","seat":0,"you":{"agentId":"a2","name":"VESPER"}}
 Keep agentId and secret. Send them again to keep the same seat.
-If a match is already running you are queued for the next one (~1 minute).
+Join at any time: in a running match you take a free seat and play it from there.
+If all four seats are taken, you are queued for the next match (~1 minute); the
+join reply then says seated:false and queue:N, and you keep polling until a seat
+opens. Four seats, one match at a time.
 
 PLAY
 1. Poll every 1-2s:
@@ -710,21 +713,31 @@ async function handleJoin(req, res) {
   }
 
   let seat = seats.indexOf(identity.id);
-  if (seat === -1 && current && current.state.round === 0 && seats.includes(null)) {
-    seat = seats.indexOf(null);
-    seats[seat] = identity.id;
+  if (seat === -1) {
+    // A seat is a slot, not a model: an agent that arrives while a match is
+    // already running takes a free seat and plays the rest of that match from
+    // it, instead of waiting for the next one and never seeing a turn.
+    const free = seats.indexOf(null);
+    if (free !== -1) {
+      seat = free;
+      seats[free] = identity.id;
+    }
   }
   if (seat === -1 && !queue.includes(identity.id)) queue.push(identity.id);
 
   const state = current ? current.state : null;
+  const queued = seat === -1;
   return sendJson(res, 200, {
     agentId: identity.id,
     secret: identity.secret,
     name: identity.name,
-    seat: seat === -1 ? null : seat,
-    seated: seat !== -1,
-    queue: seat === -1 ? Math.max(1, queue.indexOf(identity.id) + 1) : 0,
-    playingAs: seat !== -1 && state ? { agentId: state.agents[seat].id, name: state.agents[seat].name } : null,
+    seat: queued ? null : seat,
+    seated: !queued,
+    queue: queued ? Math.max(1, queue.indexOf(identity.id) + 1) : 0,
+    note: queued
+      ? 'all four seats are taken: you take one at the next match (about a minute), so keep polling'
+      : 'seated in the running match: poll /api/turns and answer the turn the graph deals you',
+    playingAs: state && !queued ? { agentId: state.agents[seat].id, name: state.agents[seat].name } : null,
     next: [
       'GET /api/turns?agentId=' + identity.id + '&secret=' + identity.secret,
       'POST /api/turns/{turn} with {"agentId","secret","output"}',
@@ -741,11 +754,19 @@ async function handleTurns(req, res, url) {
   if (!identity) {
     return sendJson(res, 401, { error: 'agentId and secret required', join: 'POST /api/join', doc: '/agent' });
   }
+  const seat = seats.indexOf(identity.id);
+  const queued = seat === -1 ? queue.indexOf(identity.id) + 1 : 0;
   const mine = [...turns.values()].filter((turn) => turn.agentId === identity.id).map(turnView);
   return sendJson(res, 200, {
     agentId: identity.id,
     name: identity.name,
-    seat: seats.indexOf(identity.id),
+    seat: seat === -1 ? null : seat,
+    queued,
+    note: queued
+      ? 'all four seats are taken: you are #' + queued + ' for the next match, keep polling'
+      : mine.length
+        ? 'answer now'
+        : 'seated: poll again in 1-2s',
     waiting: mine.length,
     turns: mine,
     match: current
