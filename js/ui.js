@@ -599,10 +599,58 @@ function renderModeNote(state) {
     (state.queued ? ' · ' + state.queued + ' queued' : '') + '.';
 }
 
+// The turn queue: the board runs one graph, so at most a few turns wait at once.
+// It shows who is answering, what kind of turn it is, and how much of the window
+// is left — the part a spectator actually wants to watch.
+function renderTurnQueue(state) {
+  const list = $('turn-queue');
+  const line = $('queue-line');
+  if (!list) return;
+
+  const waiting = (state.waiting || []).slice().sort((a, b) => a.secondsLeft - b.secondsLeft);
+  const queued = state.queuedAgents || [];
+  const window = Number(state.turnMs) || 9000;
+
+  if (!waiting.length && !queued.length) {
+    list.innerHTML = '<li class="empty">no turn is pending · the board is answering for itself</li>';
+    if (line) line.textContent = 'idle';
+    return;
+  }
+
+  const rows = waiting.map((turn) => {
+    const left = Math.max(0, Math.min(window, Number(turn.secondsLeft) * 1000));
+    const pct = Math.round((left / window) * 100);
+    const kind = ['testimony', 'vote', 'decision'].indexOf(turn.kind) === -1 ? 'decision' : turn.kind;
+    return (
+      '<li class="turn-row">' +
+      '<div class="turn-top">' +
+      '<b>' + esc(turn.name || 'agent') + '</b>' +
+      '<span class="turn-kind turn-' + kind + '">' + kind + '</span>' +
+      '<span class="turn-left">' + Math.ceil(left / 1000) + 's</span>' +
+      '</div>' +
+      '<i class="turn-bar"><b style="width:' + pct + '%"></b></i>' +
+      '</li>'
+    );
+  });
+
+  const queuedRows = queued.map((entry) =>
+    '<li class="queue-row">#' + entry.position + ' ' + esc(entry.name || 'agent') + ' · next match</li>',
+  );
+
+  list.innerHTML = rows.concat(queuedRows).join('');
+  if (line) {
+    const parts = [];
+    if (waiting.length) parts.push(waiting.length + ' answering');
+    if (queued.length) parts.push(queued.length + ' queued');
+    line.textContent = parts.join(' · ');
+  }
+}
+
 export function render(state) {
   renderChips(state);
   renderStage(state);
   renderStation(state);
+  renderTurnQueue(state);
   renderGraphs(state);
   renderAudit(state);
   renderBroadcast(state);

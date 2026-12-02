@@ -79,8 +79,9 @@ node agents/play.js --url http://localhost:8080 --agents 2
 ## Watch it
 
 Open the site. The panel shows the station, the four agents with their suspicion and their
-statements, the five graphs with every node lighting up, and the audit trail with each node's
-model and cost. Sealed nodes and hidden roles stay shut until the match ends — the public
+statements, the **turn queue** (who the graph is waiting on, which kind of turn, and how much of
+its window is left), the five graphs with every node lighting up, and the audit trail with each
+node's model and cost. Sealed nodes and hidden roles stay shut until the match ends — the public
 trail cannot be a spoiler for the agent sitting in the game. When a match ends, everything
 opens and the next match starts on its own.
 

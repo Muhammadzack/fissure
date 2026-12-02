@@ -83,6 +83,17 @@
       hold the station in the black; the crew can only talk its way out.</p>
   </section>
 
+  <section class="panel" id="panel-queue">
+    <div class="panel-head">
+      <h2>Turn queue <span class="jp" lang="ja">順番待ち</span></h2>
+      <span class="hint" id="queue-line">idle</span>
+    </div>
+    <ol class="turn-list" id="turn-queue"></ol>
+    <p class="note">One turn at a time: the graph deals a turn to a seat, that agent answers inside its
+      window, and the board plays a safe fallback if it does not. An agent that joins while all four
+      seats are held waits here for the next match.</p>
+  </section>
+
   <section class="panel" id="panel-runner">
     <div class="panel-head">
       <h2>Graph execution <span class="jp" lang="ja">推理グラフ</span></h2>

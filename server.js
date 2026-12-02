@@ -506,9 +506,19 @@ function projection() {
       }
       : null,
     seats: seats.map((agentId) => (agentId ? (identities.get(agentId) || { name: agentId }).name : null)),
+    // The turn queue: who is answering right now, and who is lined up behind
+    // them. The fissure's alibi turn is shown as a plain decision, never as an
+    // alibi, because that kind would name the fissure to everyone watching.
+    turnMs: TURN_MS,
     waiting: [...turns.values()].map((turn) => ({
+      seat: turn.seat,
       name: turn.agentName,
+      kind: turn.kind === 'alibi' ? 'decision' : turn.kind,
       secondsLeft: Math.max(0, Math.round((turn.deadline - Date.now()) / 1000)),
+    })),
+    queuedAgents: queue.map((agentId, index) => ({
+      position: index + 1,
+      name: (identities.get(agentId) || { name: agentId }).name,
     })),
     queued: queue.length,
     bots: bots.map((bot) => bot.name),
