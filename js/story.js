@@ -519,8 +519,8 @@ function play() {
 // --- recorder ---------------------------------------------------------------
 
 const btnPlay = document.getElementById('btn-play');
-const btnRec = document.getElementById('btn-rec');
-const btnSave = document.getElementById('btn-save');
+const btnRec = document.getElementById('btn-rec') || document.createElement('button');
+const btnSave = document.getElementById('btn-save') || document.createElement('button');
 const note = document.getElementById('rec-note');
 let recorder = null, chunks = [], lastFile = null, lastName = '';
 

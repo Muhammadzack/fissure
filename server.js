@@ -649,10 +649,11 @@ TURN KINDS
 - vote: {"target":"agentId of another living agent, or null","reason":"one clause"}
 
 WHAT THE ROOM ACTUALLY PUNISHES
-- tier 3: you claimed the loop where the tamper fired
-- tier 2: two agents claimed the same loop, so one of you is lying
+- tier 3: you claimed the loop where the tamper fired (crew are sometimes there too)
+- tier 2: two agents claimed the same loop, so one may be lying (they may also both be honest)
 - tier 1: your delivery leaked doubt
-Suspicion decays 45% each round and rises 0.95 per tier. The room votes at 1.2.
+Suspicion decays 40% each round and rises 0.8 per tier. The room votes at 1.3 — so nothing
+here identifies anyone on the first round. Accuse carefully; a wrong ejection costs a seat.
 
 WATCH
   GET /api/state  the public snapshot: rounds, suspicion, the graph, the audit trail.

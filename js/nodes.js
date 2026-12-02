@@ -247,12 +247,12 @@ const claimTruth = {
     const alive = aliveOf(state);
     const fissure = alive.find((a) => a.role === 'fissure');
     const crew = alive.filter((a) => a.role === 'crew');
-    const pool = plan && plan.action === 'sabotage' ? LOOPS.filter((l) => l !== plan.loop) : LOOPS.slice();
-    const lanes = shuffle(state.rng, pool);
-
+    // Everyone draws a loop independently — including the loop the tamper will
+    // fire in, and including the same loop as somebody else. Crew can be standing
+    // right where it happened, so neither a collision nor an empty lane is proof.
     rd.truth = {};
-    crew.forEach((agent, i) => {
-      rd.truth[agent.id] = { loop: lanes[i % lanes.length], action: 'repair' };
+    crew.forEach((agent) => {
+      rd.truth[agent.id] = { loop: pick(state.rng, LOOPS), action: 'repair' };
     });
     if (fissure) {
       rd.truth[fissure.id] = { loop: plan ? plan.loop : LOOPS[0], action: plan ? plan.action : 'blend' };
@@ -264,7 +264,7 @@ const claimTruth = {
       const claimed = isFissure && rd.alibi ? rd.alibi.loop : truth.loop;
       let delivery = 'assertive';
       if (isFissure && rd.alibi) delivery = rd.alibi.delivery;
-      else if (state.rng() > 0.75) delivery = 'hedged';
+      else if (state.rng() > 0.6) delivery = 'hedged';
       return { agentId: agent.id, loop: claimed, delivery, line: '' };
     });
 
@@ -520,11 +520,11 @@ const invScore = {
   describe: 'decay plus the round\'s tiers',
   script(state) {
     const rd = state.roundData;
-    const retention = 0.55;
+    const retention = 0.6;
     const updated = rd.grades.map((grade) => {
       const agent = byId(state, grade.agentId);
       if (!agent) return { agentId: grade.agentId, suspicion: 0 };
-      agent.suspicion = Number((agent.suspicion * retention + grade.tier * 0.95).toFixed(2));
+      agent.suspicion = Number((agent.suspicion * retention + grade.tier * 0.8).toFixed(2));
       agent.lastTier = grade.tier;
       return { agentId: agent.id, suspicion: agent.suspicion };
     });
@@ -585,7 +585,7 @@ const invAccuse = {
     const alive = aliveOf(state).slice().sort((a, b) => b.suspicion - a.suspicion);
     const top = alive[0];
     const speaker = alive.find((a) => !top || a.id !== top.id) || top;
-    if (!top || top.suspicion < 0.9) {
+    if (!top || top.suspicion < 1.0) {
       return { accuserId: speaker.id, accusedId: null, line: 'Nothing in the logs lines up yet. I am not naming anyone.' };
     }
     return {
@@ -666,7 +666,7 @@ const verIntent = {
         const crewTarget = others.find((x) => x.role === 'crew') || top;
         return { agentId: agent.id, target: crewTarget.id, reason: 'push the room onto a crew member' };
       }
-      if (top.suspicion >= 1.2) {
+      if (top.suspicion >= 1.3) {
         return { agentId: agent.id, target: top.id, reason: 'top suspicion ' + top.suspicion.toFixed(2) };
       }
       return { agentId: agent.id, target: null, reason: 'not enough to eject anyone' };
