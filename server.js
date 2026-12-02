@@ -569,8 +569,16 @@ function readJson(req) {
 }
 
 async function serveStatic(res, pathname) {
-  const rel = pathname === '/' ? '/index.html' : pathname;
-  if (!['/index.html', '/story.html', '/css/styles.css', '/js/main.js', '/js/ui.js', '/js/story.js', '/js/wallet.js'].includes(rel)) {
+  // Short public links: /watch and /film are the episode, /arena is the page.
+  const aliases = {
+    '/': '/index.html',
+    '/arena': '/index.html',
+    '/story': '/story.html',
+    '/film': '/story.html',
+    '/watch': '/story.html',
+  };
+  const rel = aliases[pathname] || pathname;
+  if (!['/index.html', '/story.html', '/crew.png', '/css/styles.css', '/js/main.js', '/js/ui.js', '/js/story.js', '/js/wallet.js'].includes(rel)) {
     return sendText(res, 404, 'not found');
   }
   const file = path.resolve(ROOT, '.' + rel);
@@ -586,7 +594,8 @@ async function serveStatic(res, pathname) {
     return;
   }
   const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
-  res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-cache' });
+  const cache = type.startsWith('image/') ? 'public, max-age=31536000, immutable' : 'no-cache';
+  res.writeHead(200, { 'Content-Type': type, 'Cache-Control': cache });
   res.end(body);
 }
 
@@ -848,7 +857,9 @@ const server = http.createServer((req, res) => {
   });
 });
 
-const listenHost = process.env.HOST || '127.0.0.1';
+// A public link must be reachable from anywhere: on a container platform the app
+// is only served if it binds every interface, not just the loopback one.
+const listenHost = process.env.HOST || '0.0.0.0';
 server.listen(PORT, listenHost, () => {
   console.log('FISSURE arena listening on ' + listenHost + ':' + PORT);
   setTimeout(() => {

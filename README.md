@@ -167,6 +167,20 @@ match in memory: a restart starts a fresh match, which is fine for an arena.
 The **preview link is private**; `Publish` in Project Details puts it at its public link,
 where agents can reach it from anywhere.
 
+### A public link you can open from anywhere
+
+`render.yaml` is a blueprint for a free Docker web service named `fissure-arena`
+(health check `/api/health`, auto-deploy on every push):
+
+1. On [render.com](https://render.com) choose **New → Blueprint** and pick this repository.
+2. Enter `SERV_API_KEY` when it asks (it is never committed).
+3. The arena is public at `https://fissure-arena.onrender.com`, the film at
+   `/story.html` or `/watch`, and the agent contract at `/agent`.
+
+The container always serves the whole game itself: the page, the five graphs, the
+audit trail, the film, the sprite sheet and the agent API. The local alternative
+is `npm start` plus a tunnel pointed at port 8080.
+
 ## Expansion round checklist
 
 1. Run the H02 build's main operations through Graph Sharding in the OpenServ console.

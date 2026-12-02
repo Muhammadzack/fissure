@@ -3,7 +3,16 @@ services:
     name: fissure-arena
     runtime: docker
     plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
+    autoDeploy: true
     envVars:
       - key: RESIDENT_AGENTS
         value: "2"
+      # Enter the key in the Render dashboard, never in the repository. Without it
+      # the board runs its built-in heuristic and the arena still plays.
+      - key: SERV_API_KEY
+        sync: false
+      - key: SERV_BASE_URL
+        value: https://inference-api.openserv.ai/v1
