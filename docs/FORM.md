@@ -21,7 +21,7 @@ links it), not in the form.
 | 6 | What is your project called? | **FISSURE** |
 | 7 | How did you use graph sharding? Which steps did you split into code, decisions and agents? | the long answer below |
 | 8 | What's the URL of your GitHub repository? | `https://github.com/Muhammadzack/fissure` |
-| 9 | What's your OpenServ organization ID? | from the console: your organization id (it starts with `org_` or is the id in Settings) |
+| 9 | What's your OpenServ organization ID? | from the console — where to look is below |
 | 10 | Share the URL for your project | `https://fissure-arena.onrender.com` |
 | 11 | Share the URL of your X post about your project | the link to your post (draft in docs/X_POST.md), sent after you post it |
 | 12 | Share one additional project URL | `https://fissure-arena.onrender.com/watch` — the 62-second episode |
@@ -30,6 +30,30 @@ links it), not in the form.
 | 15 | What has your experience with SERV Graph Sharding been like? | the short feedback below |
 | 16 | May we share your feedback as a quote? | your call |
 | 17 | Would you like OpenServ updates? | your call |
+
+## Where the organization ID is
+
+The console does not put it on a page of its own, so try these in order while
+signed in at https://console.openserv.ai:
+
+1. **The organization switcher** (sidebar or top of the console): open it and pick
+   the organization. Watch the address bar as it changes — the id appears in the URL,
+   as `/orgs/<id>` or `?org=<id>`, and looks like `org_…`.
+2. **Settings → Organization** (`/settings/organization`): the organization profile
+   shows its name and, under it, the id with a copy button.
+3. **Settings → API Keys** (`/settings/keys`): keys belong to the selected
+   organization, so that page names the organization and may show its id.
+4. **The welcome or invitation email** from OpenServ (search your inbox for
+   `openserv`): an invitation link carries the organization id.
+5. If it is still not there: ask on the hackathon channels with the account email —
+   Telegram https://t.me/openservai, Discord https://discord.gg/9u724WsWCU,
+   support@openserv.ai, or @openservai on X. They can look it up in seconds and it
+   is their own data.
+
+If the form must be sent before an answer arrives: write the **email address of the
+OpenServ account** in Q9 and say in Q15 that the organization id could not be found
+in the console, so they can match the submission by email. That is a fallback, not
+the right value.
 
 ## Q7 — copy-paste answer
 
