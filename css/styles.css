@@ -406,3 +406,10 @@ button:hover {border-color:var(--accent)} :focus-visible {outline:3px solid #d6f
 @keyframes orbit-drift {0%,100%{transform:translateY(2px)}50%{transform:translateY(-6px)}}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:0}.intro{padding-bottom:0}.flight{max-width:510px;padding:18px 0 22px}.flight figcaption{font-size:.75rem}}
 @media(prefers-reduced-motion:reduce){.flight figure{animation:none}}
+
+.join-prompt {display:grid;gap:.65rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.join-prompt label {font-weight:600}
+.join-prompt select,.join-prompt textarea {width:100%;min-width:0;border-radius:.5rem;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:inherit;padding:.65rem}
+.join-prompt textarea {resize:vertical;line-height:1.5}
+.join-prompt button {justify-self:start}
+.join-prompt p {margin:0}

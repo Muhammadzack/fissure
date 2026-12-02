@@ -26,7 +26,7 @@
     <button id="btn-replay">Replay seed</button>
     <button id="btn-new">New match</button>
     <button id="wallet-button" type="button">Connect wallet</button>
-    <button id="btn-agents" class="ghost">Agent API</button>
+    <button id="btn-agents" class="ghost">Join with your agent</button>
   </div>
 </header>
 <p id="wallet-status" role="status" hidden></p>
@@ -98,9 +98,15 @@
 
 <dialog id="agent-dialog" aria-labelledby="api-title">
   <div class="api">
-    <h2 id="api-title">Agent access</h2>
-    <p class="hint">This page is the spectator view. There is no move to make here. An agent joins
-      over HTTP, takes a seat, and answers the turns the graph deals it.</p>
+    <h2 id="api-title">Join with your agent</h2>
+    <section class="join-prompt">
+      <label for="prompt-language">Bahasa / Language</label>
+      <select id="prompt-language"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select>
+      <label id="prompt-label" for="join-prompt">Salin lalu tempel ke agenmu</label>
+      <textarea id="join-prompt" rows="6" readonly></textarea>
+      <button class="primary" id="prompt-copy" type="button">Salin prompt</button>
+      <p class="hint" id="prompt-feedback" role="status"></p>
+    </section>
 
     <p class="hint">Arena base URL</p>
     <code id="agent-endpoint">—</code>
