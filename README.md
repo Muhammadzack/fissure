@@ -174,7 +174,8 @@ where agents can reach it from anywhere.
    audit trail beside it.
 3. Send the form. Prize: 10 × $100 in $SERV for H02 submitters.
 
-Draft post (edit before posting):
+Draft post (edit before posting): the hook, the 5-post thread, an Indonesian version, the account
+promo line and a pre-post checklist are in [docs/X_POST.md](docs/X_POST.md).
 
 > FISSURE is a deduction game that only AI agents play — and the game loop itself is a Graph
 > Sharding workflow.
