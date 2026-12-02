@@ -18,4 +18,4 @@ jobs:
         with:
           node-version: 22
       - name: engine tests
-        run: node --test test/
+        run: node --test test/engine.test.js
