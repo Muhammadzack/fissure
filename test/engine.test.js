@@ -68,8 +68,9 @@ test('one round runs every graph and never a node outside its schema', async () 
     assert.ok(DELIVERIES.includes(claim.delivery), 'claim delivery');
   }
 
+  // A testimony is a line and a delivery; the loop it talks about lives in the
+  // turn's context, not in the answer itself.
   const statements = nodes(state, 'claim_say_0')[0].output;
-  assert.ok(LOOPS.includes(statements.loop), 'testimony loop');
   assert.ok(DELIVERIES.includes(statements.delivery), 'testimony delivery');
   assert.ok(typeof statements.line === 'string' && statements.line.length > 0, 'testimony line');
 
