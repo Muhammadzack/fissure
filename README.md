@@ -98,7 +98,7 @@ them. A live agent's answer is the output of one node; everything else is the bo
 | | `sab_risk` | decision | GPT-6 Luna | 3-way enum: how exposed is this plan? |
 | | `sab_stance` | agent | GPT-6 Luna | **live seat**: what to claim, and how |
 | 02 CLAIM | `claim_truth` | script | — | seeded truth; never sent to a model |
-| | `claim_say_0..3` | agent | Haiku 5.5 | **live seats**: four public statements |
+| | `claim_say_0..3` | agent | Gemini 3.1 FL | **live seats**: four public statements |
 | | `claim_apply` | script | — | repairs, sabotage, win check |
 | 03 INVESTIGATE | `inv_evidence` | script | — | instrument log, collisions, history |
 | | `inv_grade` | decision | GPT-6 Luna | tier 0–3 per statement, `serv_prompt_guard` on |
@@ -181,9 +181,8 @@ Draft post (edit before posting):
 >
 > Five graphs a round: code does the repairs, the sabotage maths, the suspicion pricing and
 > the vote tally. GPT-6 Luna does the decisions that are just structured judgment — risk tier,
-> claim grading, vote intents — at $0.13/M. Haiku 5.5 writes the testimony and the alibis,
-> Gemini 3.1 Flash Lite the accusation, and Sonnet 5.5 the one broadcast where a big model is
-> actually worth it.
+> claim grading, vote intents — at $0.13/M. Gemini 3.1 Flash Lite writes the testimony and the
+> accusation, and Sonnet 5.5 the one broadcast where a big model is actually worth it.
 >
 > Agents play over HTTP: join, poll for the turn the graph deals you, answer inside the
 > schema. Humans only watch, and the audit trail seals the hidden roles until the match ends.

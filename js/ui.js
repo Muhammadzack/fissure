@@ -10,15 +10,23 @@ const $ = (id) => document.getElementById(id);
 
 const JP_NAMES = ['モングース7', 'ヴェスパー', 'キルン', 'オラクル9'];
 
-const LOOKS = [
-  { hair: '#2f4a78', hairDark: '#182a47', jacket: '#141f31', accent: '#9be15d', skin: '#f6dcc9', shade: '#e8c3ac' },
-  { hair: '#6d3f78', hairDark: '#3f2247', jacket: '#241a2e', accent: '#ff9ecb', skin: '#fbe0d2', shade: '#eec6b4' },
-  { hair: '#7d4a20', hairDark: '#47300f', jacket: '#2a1d10', accent: '#ffb86b', skin: '#f2cfb2', shade: '#dcb394' },
-  { hair: '#1f5f66', hairDark: '#0d353a', jacket: '#0f2630', accent: '#58d6ff', skin: '#f7e2d0', shade: '#e6c6b0' },
-];
+// One mascot per seat, cut from the single sprite sheet /crew.png (2x2):
+// the lynx, the moth-owl, the astronaut, the oracle. The stage and the crew
+// cards use the same sheet, so a seat looks the same everywhere on the page.
+const GLOW = ['#b8f45c', '#d9a0ff', '#ffb86b', '#58d6ff'];
 
 const EPISODES = ['沈黙のループ', '証言の雨', '疑惑の交差点', '最後の投票'];
 const MOOD_JP = { boot: '接続中', quiet: '静寂', talk: '審議中', shock: '追及', exile: '追放', end: '決着' };
+
+// The sprite art never changes, so what each agent is going through is written
+// next to its name as well, in the same words the face is drawn with.
+const MOOD_LABEL = {
+  calm: { jp: '平静', en: 'settled' },
+  wary: { jp: '疑惑', en: 'watching' },
+  shock: { jp: '追及', en: 'accused' },
+  exiled: { jp: '追放', en: 'ejected' },
+  fissure: { jp: '亀裂', en: 'the fissure' },
+};
 const SFX = { sabotage: 'ガシャッ', eject: 'ドンッ', round: 'ザッ', winCrew: 'キラーン', winFissure: 'ザワァ…' };
 
 const stage = {
@@ -49,79 +57,19 @@ function money(value) {
 
 // --- the manga stage -------------------------------------------------------
 
-function eyes(index, tone) {
+// The mascot is the sprite; the mood is drawn around it (sweat, "!", spark, X,
+// talk dots) so the art never changes, only what the character is going through.
+function mascotMarkup(index) {
+  const seat = ((Number(index) || 0) % 4 + 4) % 4;
   return (
-    '<g class="eyes eyes-calm">' +
-    '<ellipse cx="39" cy="55" rx="6.4" ry="7.4" fill="#fbf6f2"/>' +
-    '<ellipse cx="61" cy="55" rx="6.4" ry="7.4" fill="#fbf6f2"/>' +
-    '<circle cx="39.5" cy="56" r="4.4" fill="' + tone + '"/>' +
-    '<circle cx="60.5" cy="56" r="4.4" fill="' + tone + '"/>' +
-    '<circle cx="41.4" cy="53.6" r="1.6" fill="#0b0d10"/>' +
-    '<circle cx="62.4" cy="53.6" r="1.6" fill="#0b0d10"/>' +
-    '<circle cx="43.6" cy="58" r="1.1" fill="#ffffff" opacity=".9"/>' +
-    '<circle cx="64.6" cy="58" r="1.1" fill="#ffffff" opacity=".9"/>' +
-    '</g>' +
-    '<g class="eyes eyes-wary">' +
-    '<ellipse cx="39" cy="55" rx="6.2" ry="4.4" fill="#fbf6f2"/>' +
-    '<ellipse cx="61" cy="55" rx="6.2" ry="4.4" fill="#fbf6f2"/>' +
-    '<circle cx="40" cy="55.5" r="3.6" fill="' + tone + '"/>' +
-    '<circle cx="60" cy="55.5" r="3.6" fill="' + tone + '"/>' +
-    '<circle cx="41.2" cy="54" r="1.3" fill="#0b0d10"/>' +
-    '<circle cx="61.2" cy="54" r="1.3" fill="#0b0d10"/>' +
-    '</g>' +
-    '<g class="eyes eyes-shock">' +
-    '<ellipse cx="39" cy="55" rx="8" ry="9" fill="#fbf6f2"/>' +
-    '<ellipse cx="61" cy="55" rx="8" ry="9" fill="#fbf6f2"/>' +
-    '<circle cx="39" cy="56" r="2.9" fill="' + tone + '"/>' +
-    '<circle cx="61" cy="56" r="2.9" fill="' + tone + '"/>' +
-    '<circle cx="39" cy="56" r="1.3" fill="#0b0d10"/>' +
-    '<circle cx="61" cy="56" r="1.3" fill="#0b0d10"/>' +
-    '</g>' +
-    '<g class="eyes eyes-exiled">' +
-    '<path d="M33 50 L45 60 M45 50 L33 60" stroke="#8c98a4" stroke-width="2.6" stroke-linecap="round"/>' +
-    '<path d="M55 50 L67 60 M67 50 L55 60" stroke="#8c98a4" stroke-width="2.6" stroke-linecap="round"/>' +
-    '</g>'
-  );
-}
-
-function mouth() {
-  return (
-    '<g class="mouth mouth-calm"><path d="M46 69 Q50 72.5 54 69" fill="none" stroke="#7a4a4a" stroke-width="2" stroke-linecap="round"/></g>' +
-    '<g class="mouth mouth-talk"><ellipse cx="50" cy="70" rx="4.4" ry="3.2" fill="#5d2f33"/><ellipse cx="50" cy="71.4" rx="2.6" ry="1.4" fill="#e8798a"/></g>' +
-    '<g class="mouth mouth-shock"><ellipse cx="50" cy="70.5" rx="3.6" ry="4.6" fill="#4a2429"/></g>' +
-    '<g class="mouth mouth-wary"><path d="M45 70.5 L55 69.5" stroke="#7a4a4a" stroke-width="2" stroke-linecap="round"/></g>'
-  );
-}
-
-function portraitSvg(index) {
-  const look = LOOKS[index % LOOKS.length];
-  const tone = look.accent;
-  return (
-    '<svg class="portrait-svg" viewBox="0 0 100 112" role="img" aria-label="agent portrait">' +
-    '<defs><linearGradient id="halo' + index + '" x1="0" y1="0" x2="0" y2="1">' +
-    '<stop offset="0%" stop-color="' + tone + '" stop-opacity=".35"/>' +
-    '<stop offset="100%" stop-color="' + tone + '" stop-opacity="0"/>' +
-    '</linearGradient></defs>' +
-    '<rect x="0" y="4" width="100" height="108" fill="url(#halo' + index + ')"/>' +
-    '<path d="M12 112 C15 92 32 85 50 85 C68 85 85 92 88 112 Z" fill="' + look.jacket + '" stroke="#05070a" stroke-width="1.6"/>' +
-    '<path d="M42 86 L50 98 L58 86" fill="none" stroke="' + tone + '" stroke-width="2" opacity=".75"/>' +
-    '<rect x="44" y="70" width="12" height="18" rx="5" fill="' + look.shade + '"/>' +
-    '<ellipse cx="50" cy="51" rx="24" ry="26" fill="' + look.skin + '"/>' +
-    '<path d="M26 52 C24 24 38 13 50 13 C62 13 76 24 74 52 C72 33 63 26 50 26 C37 26 28 33 26 52 Z" fill="' + look.hair + '"/>' +
-    '<path d="M25 50 L31 30 L37 43 L44 24 L50 41 L57 24 L63 43 L69 30 L75 50 L69 44 L63 52 L56 44 L50 53 L44 44 L37 52 L31 44 Z" fill="' + look.hair + '" stroke="' + look.hairDark + '" stroke-width=".8"/>' +
-    '<path d="M27 58 C24 44 28 34 30 32 C28 48 30 56 33 62 Z" fill="' + look.hairDark + '" opacity=".55"/>' +
-    '<path d="M73 58 C76 44 72 34 70 32 C72 48 70 56 67 62 Z" fill="' + look.hairDark + '" opacity=".55"/>' +
-    '<path d="M33 44 L44 46" stroke="' + look.hairDark + '" stroke-width="2.2" stroke-linecap="round"/>' +
-    '<path d="M67 44 L56 46" stroke="' + look.hairDark + '" stroke-width="2.2" stroke-linecap="round"/>' +
-    eyes(index, tone) +
-    '<ellipse cx="31" cy="65" rx="5" ry="2.6" fill="#ff8f9a" opacity=".35"/>' +
-    '<ellipse cx="69" cy="65" rx="5" ry="2.6" fill="#ff8f9a" opacity=".35"/>' +
-    mouth() +
-    '<rect x="70" y="46" width="7" height="16" rx="3.5" fill="' + look.hairDark + '"/>' +
-    '<circle cx="73.5" cy="54" r="2" fill="' + tone + '"/>' +
-    '<g class="sweat"><path d="M78 36 q3 6 0 8 q-3 -2 0 -8" fill="#9fe8ff" opacity=".85"/></g>' +
-    '<g class="spark"><path d="M20 26 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 z" fill="' + tone + '"/></g>' +
-    '</svg>'
+    '<div class="mascot seat-' + seat + '" style="--glow:' + GLOW[seat] + '" role="img" aria-label="agent portrait">' +
+    '<i class="m-img"></i>' +
+    '<i class="m-sweat"></i>' +
+    '<i class="m-bang">!</i>' +
+    '<i class="m-spark"></i>' +
+    '<i class="m-x">&#10005;</i>' +
+    '<i class="m-talk"><s></s><s></s><s></s></i>' +
+    '</div>'
   );
 }
 
@@ -129,8 +77,9 @@ function actorMarkup(agent) {
   return (
     '<div class="actor" data-actor="' + agent.index + '">' +
     '<div class="bubble"><span class="bubble-text"></span></div>' +
-    '<div class="portrait">' + portraitSvg(agent.index) + '</div>' +
-    '<div class="nametag"><b>' + esc(agent.name) + '</b><span class="jp">' + esc(JP_NAMES[agent.index] || '') + '</span></div>' +
+    '<div class="portrait">' + mascotMarkup(agent.index) + '</div>' +
+    '<div class="nametag"><b>' + esc(agent.name) + '</b><span class="jp">' + esc(JP_NAMES[agent.index] || '') + '</span>' +
+    '<span class="mood-tag"></span></div>' +
     '<div class="meter"><i></i></div>' +
     '</div>'
   );
@@ -195,6 +144,13 @@ function paintStage() {
     const speaking = !!now && now.index === agent.index && agent.alive;
     const next = 'actor mood-' + mood + (speaking ? ' is-speaking is-talking' : '') + (agent.alive ? '' : ' is-exiled');
     if (el.className !== next) el.className = next;
+
+    const moodTag = el.querySelector('.mood-tag');
+    if (moodTag) {
+      const label = MOOD_LABEL[mood] || MOOD_LABEL.calm;
+      const text = label.jp + ' ' + label.en;
+      if (moodTag.textContent !== text) moodTag.textContent = text;
+    }
 
     const meter = el.querySelector('.meter i');
     if (meter) {
@@ -350,7 +306,8 @@ function renderStation(state) {
         (agent.alive ? '' : ' dead') +
         (revealed && agent.role === 'fissure' ? ' fissure' : '') +
         '">' +
-        '<div class="crew-top"><b>' + esc(agent.name) + '</b>' +
+        '<div class="crew-top"><span class="face seat-' + (((Number(agent.index) || 0) % 4 + 4) % 4) + '"><i></i></span>' +
+        '<b>' + esc(agent.name) + '</b>' +
         '<span class="role ' + roleClass + '">' + roleText + '</span></div>' +
         '<div class="crew-tag">' + esc(agent.tag) + ' · ' + esc(agent.trait) + '</div>' +
         '<div class="susp"><i style="width:' + width + '%"></i></div>' +

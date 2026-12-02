@@ -15,7 +15,6 @@ import { pick, shuffle } from './rng.js';
 
 export const MODELS = {
   luna: { id: 'gpt-6-luna', name: 'GPT-6 Luna', in: 0.13, out: 0.65, tier: 'small' },
-  haiku: { id: 'claude-haiku-5.5', name: 'Haiku 5.5', in: 0.12, out: 0.6, tier: 'small' },
   flashlite: { id: 'gemini-3.1-flash-lite', name: 'Gemini 3.1 FL', in: 0.3, out: 1.8, tier: 'mid' },
   sonnet: { id: 'claude-sonnet-5.5', name: 'Sonnet 5.5', in: 2.4, out: 12, tier: 'large' },
 };
@@ -284,7 +283,7 @@ function claimSay(index) {
     id: 'claim_say_' + index,
     kind: 'agent',
     label: 'testimony ' + (index + 1),
-    model: 'haiku',
+    model: 'flashlite',
     agentIndex: index,
     tools: ['serv_prompt_guard'],
     describe: 'one public line, small model',
