@@ -33,27 +33,25 @@ links it), not in the form.
 
 ## Where the organization ID is
 
-The console does not put it on a page of its own, so try these in order while
-signed in at https://console.openserv.ai:
+It is **not shown anywhere in the console** — not on Settings → Organization, not in
+the organization switcher, not in the address bar (every route is a slug: `/overview`,
+`/settings/organization`, `/settings/keys`), and not on the API Keys or Billing pages.
+Checked on the organization with the display name **Muhammad zack Workspace** (owner
+muhammadzakariaalyahya@gmail.com).
 
-1. **The organization switcher** (sidebar or top of the console): open it and pick
-   the organization. Watch the address bar as it changes — the id appears in the URL,
-   as `/orgs/<id>` or `?org=<id>`, and looks like `org_…`.
-2. **Settings → Organization** (`/settings/organization`): the organization profile
-   shows its name and, under it, the id with a copy button.
-3. **Settings → API Keys** (`/settings/keys`): keys belong to the selected
-   organization, so that page names the organization and may show its id.
-4. **The welcome or invitation email** from OpenServ (search your inbox for
-   `openserv`): an invitation link carries the organization id.
-5. If it is still not there: ask on the hackathon channels with the account email —
-   Telegram https://t.me/openservai, Discord https://discord.gg/9u724WsWCU,
-   support@openserv.ai, or @openservai on X. They can look it up in seconds and it
-   is their own data.
+Three ways to get it, fastest first:
 
-If the form must be sent before an answer arrives: write the **email address of the
-OpenServ account** in Q9 and say in Q15 that the organization id could not be found
-in the console, so they can match the submission by email. That is a fallback, not
-the right value.
+1. **Email support@openserv.ai** from that account and ask for the organization ID for the
+   Hackathon 02 Expansion Round form. The Organization page's own "Delete organization"
+   card says organization actions are handled by email, so they answer there. Also
+   support@openserv.ai is listed in the console, Telegram https://t.me/openservai,
+   Discord https://discord.gg/9u724WsWCU and @openservai on X.
+2. **Invite yourself** (Organization → Members → Invite member, to a second address you
+   own). The invitation email's link usually carries the organization id in its URL — open
+   it and read the address.
+3. If the form must go before an answer arrives: write the account email
+   muhammadzakariaalyahya@gmail.com in Q9 and say in Q15 that the console shows no
+   organization id, so the submission can be matched by email. A fallback, not the value.
 
 ## Q7 — copy-paste answer
 
