@@ -1,0 +1,42 @@
+# Generates the 8 FISSURE film shots with the RunComfy CLI and uploads the
+# clips as workflow artifacts. Run it from GitHub: Actions → "Generate FISSURE
+# film" → Run workflow. Requires a repository secret RUNCOMFY_TOKEN
+# (create/sign in at https://www.runcomfy.com to get the token).
+#
+# Each run spends RunComfy credits on the account that owns the token.
+
+name: Generate FISSURE film
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "RunComfy model id"
+        required: false
+        default: "happyhorse/happyhorse-1-0/text-to-video"
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install RunComfy CLI
+        run: npm i -g @runcomfy/cli
+
+      - name: Generate the 8 shots
+        env:
+          RUNCOMFY_TOKEN: ${{ secrets.RUNCOMFY_TOKEN }}
+          MODEL: ${{ inputs.model }}
+        run: bash scripts/generate-video.sh
+
+      - name: Upload the clips
+        uses: actions/upload-artifact@v4
+        with:
+          name: fissure-film-shots
+          path: out/
+          retention-days: 30
