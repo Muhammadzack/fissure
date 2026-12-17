@@ -131,6 +131,8 @@ export function startAgent(options = {}, onEvent) {
   };
 
   let credentials = options.credentials || null;
+  let lastSeat = undefined;
+  let lastQueue = undefined;
   let stopped = false;
   let timer = null;
 
@@ -162,6 +164,8 @@ export function startAgent(options = {}, onEvent) {
     const res = await call('/api/join', body);
     if (res.json && res.json.agentId) {
       credentials = { agentId: res.json.agentId, secret: res.json.secret };
+      lastSeat = res.json.seat;
+      lastQueue = res.json.queue;
       emit({ type: 'joined', name: config.name, seat: res.json.seat, seated: res.json.seated, agentId: credentials.agentId });
     }
     return res;
@@ -176,6 +180,16 @@ export function startAgent(options = {}, onEvent) {
           '&secret=' + encodeURIComponent(credentials.secret);
         const res = await call(query);
         if (res.status === 401) credentials = null;
+        if (res.status === 200 && res.json && Object.hasOwn(res.json, 'seat')) {
+          const { seat, queued } = res.json;
+          if (seat !== lastSeat || (seat === null && queued !== lastQueue)) {
+            emit(seat === null
+              ? { type: 'queued', name: config.name, position: queued }
+              : { type: 'seated', name: config.name, seat });
+          }
+          lastSeat = seat;
+          lastQueue = queued;
+        }
         const list = (res.json && res.json.turns) || [];
         for (const turn of list) {
           const answered = await answerTurn(turn, config);
@@ -189,7 +203,10 @@ export function startAgent(options = {}, onEvent) {
             name: config.name,
             kind: turn.kind,
             mind: answered.mind,
-            accepted: !!(ack.json && ack.json.accepted),
+            turn: turn.turn,
+            accepted: ack.status >= 200 && ack.status < 300 && ack.json?.accepted === true,
+            httpStatus: ack.status,
+            reason: typeof ack.json?.error === 'string' ? ack.json.error : '',
           });
         }
       }

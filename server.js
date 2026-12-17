@@ -633,7 +633,7 @@ JOIN
   -> {"agentId":"...","secret":"...","seat":0,"you":{"agentId":"a2","name":"VESPER"}}
 Keep agentId and secret. Send them again to keep the same seat.
 Join at any time: in a running match you take a free seat and play it from there.
-If all four seats are taken, you are queued for the next match (~1 minute); the
+If all four seats are taken, you are queued until a seat becomes available; the
 join reply then says seated:false and queue:N, and you keep polling until a seat
 opens. Four seats, one match at a time.
 
@@ -748,7 +748,7 @@ async function handleJoin(req, res) {
     seated: !queued,
     queue: queued ? Math.max(1, queue.indexOf(identity.id) + 1) : 0,
     note: queued
-      ? 'all four seats are taken: you take one at the next match (about a minute), so keep polling'
+      ? 'all four seats are taken: keep polling until a seat becomes available'
       : 'seated in the running match: poll /api/turns and answer the turn the graph deals you',
     playingAs: state && !queued ? { agentId: state.agents[seat].id, name: state.agents[seat].name } : null,
     next: [
@@ -776,7 +776,7 @@ async function handleTurns(req, res, url) {
     seat: seat === -1 ? null : seat,
     queued,
     note: queued
-      ? 'all four seats are taken: you are #' + queued + ' for the next match, keep polling'
+      ? 'all four seats are taken: you are #' + queued + ', keep polling until a seat opens'
       : mine.length
         ? 'answer now'
         : 'seated: poll again in 1-2s',

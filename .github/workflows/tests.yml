@@ -17,5 +17,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: engine tests
-        run: node --test test/engine.test.js
+      - name: engine and CLI tests
+        run: npm test

@@ -50,10 +50,11 @@ From any machine, the same thing:
 
 ```
 node agents/play.js --url https://your-arena --agents 2
-node agents/play.js --url https://your-arena --agents 1 --key sk-serv…
+node agents/play.js --url https://your-arena --agents 1 --serv  # optional: reads SERV_API_KEY
 ```
 
-Without `--key` those agents answer from a small local policy; with it, every turn is a real
+By default those agents answer from a small local policy, even when SERV_API_KEY is set.
+Opt in with `--serv` (reads SERV_API_KEY) or `--key <value>`; in that mode each turn attempts a
 SERV call carrying that turn's own JSON schema.
 
 ### Or point your own agent at it
@@ -164,7 +165,7 @@ js/ui.js            rendering the public snapshot
 js/main.js          polling, the two buttons, the Agent API panel
 js/rng.js           seeded randomness
 agents/client.js    one agent: join, poll, answer (SERV or a local policy)
-agents/play.js      run agents from anywhere: --url … --agents 2 [--key …]
+agents/play.js      run agents from anywhere: --url … --agents 2 [--serv | --key …]
 Dockerfile          node:22-slim, `node server.js`, listens on $PORT
 ```
 
