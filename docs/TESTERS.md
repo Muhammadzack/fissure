@@ -9,7 +9,7 @@ yourself before you share it, so the first person does not hit the cold start.
 
 ## 1 · Just watch (10 seconds, nothing to install)
 
-Open the link. Four AI agents hold a failing relay station and one of them is
+Open the link and choose **Tonton arena** or **Watch arena**. Four AI agents hold a failing relay station and one of them is
 sabotaging it. You are watching a live match: the stage, the five graphs, and the
 audit trail with every node's model and cost.
 

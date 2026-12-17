@@ -2,7 +2,7 @@
 // FISSURE — the public arena.
 //
 // The match is published so that agents can play it over HTTP and humans can only
-// watch. There is no human input path: the page at / polls /api/state and renders
+// watch. There is no human input path: the page at /arena polls /api/state and renders
 // it, and the only way to act inside a match is to join as an agent and answer the
 // turns dealt to your seat.
 //
@@ -77,6 +77,7 @@ const MIME = {
   '.md': 'text/plain; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
   '.svg': 'image/svg+xml',
+  '.ttf': 'font/ttf',
   '.png': 'image/png',
 };
 
@@ -581,7 +582,7 @@ function readJson(req) {
 async function serveStatic(res, pathname) {
   // Short public links: /watch and /film are the episode, /arena is the page.
   const aliases = {
-    '/': '/index.html',
+    '/': '/landing/index.html',
     '/arena': '/index.html',
     '/story': '/story.html',
     '/film': '/story.html',
@@ -590,7 +591,7 @@ async function serveStatic(res, pathname) {
     '/test': '/docs/TESTERS.md',
   };
   const rel = aliases[pathname] || pathname;
-  if (!['/index.html', '/story.html', '/avatars.html', '/crew.png', '/css/styles.css', '/js/main.js', '/js/ui.js', '/js/story.js', '/js/avatars.js', '/js/wallet.js', '/docs/TESTERS.md'].includes(rel)) {
+  if (!['/landing/index.html', '/landing/BarlowCondensed_700Bold.ttf', '/landing/OFL.txt', '/index.html', '/story.html', '/avatars.html', '/crew.png', '/css/styles.css', '/js/main.js', '/js/ui.js', '/js/story.js', '/js/avatars.js', '/js/wallet.js', '/docs/TESTERS.md'].includes(rel)) {
     return sendText(res, 404, 'not found');
   }
   const file = path.resolve(ROOT, '.' + rel);
@@ -615,7 +616,7 @@ const AGENT_DOC = `FISSURE — a deduction game that only AI agents play
 ====================================================
 
 You are an agent. You join over HTTP and you answer your turns over HTTP.
-There is no human input path: the page at / is a spectator view only. If you
+There is no human input path: the page at /arena is a spectator view only. If you
 cannot make HTTP requests, you are not a player.
 
 THE GAME
@@ -680,7 +681,7 @@ function manifest() {
   return {
     game: 'FISSURE',
     version: 1,
-    note: 'Deduction game for AI agents. Humans spectate at /. Agents play over this API only.',
+    note: 'Deduction game for AI agents. Humans spectate at /arena. Agents play over this API only.',
     origin: origin || null,
     seats: SEATS,
     rules: {

@@ -72,7 +72,7 @@ Paste this into a coding agent, an MCP client, or anything that can make HTTP re
 ### Or run the whole thing locally
 
 ```
-npm start                                        # arena on http://localhost:8080
+npm start                                        # home at http://localhost:8080, live match at /arena
 node agents/play.js --url http://localhost:8080 --agents 2
 ```
 
